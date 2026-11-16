@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776 400" width="776" height="400" role="img" aria-label="全部 のスコア推移">
+<style>text{font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif}.grid{stroke:#e3e7ee;stroke-width:1}.axis{stroke:#5b6677;stroke-width:1}.sep{stroke:#5b6677;stroke-dasharray:3 4}.ax{fill:#5b6677;font-size:11px}.lg{fill:#1c2330;font-size:12px}</style><rect width="776" height="400" fill="#fff"/><line x1="80" x2="656" y1="296.0" y2="296.0" class="grid"/>
+<text x="72" y="300.0" class="ax" text-anchor="end">0</text>
+<line x1="80" x2="656" y1="240.0" y2="240.0" class="grid"/>
+<text x="72" y="244.0" class="ax" text-anchor="end">100,000</text>
+<line x1="80" x2="656" y1="184.0" y2="184.0" class="grid"/>
+<text x="72" y="188.0" class="ax" text-anchor="end">200,000</text>
+<line x1="80" x2="656" y1="128.0" y2="128.0" class="grid"/>
+<text x="72" y="132.0" class="ax" text-anchor="end">300,000</text>
+<line x1="80" x2="656" y1="72.0" y2="72.0" class="grid"/>
+<text x="72" y="76.0" class="ax" text-anchor="end">400,000</text>
+<line x1="80" x2="656" y1="16.0" y2="16.0" class="grid"/>
+<text x="72" y="20.0" class="ax" text-anchor="end">500,000</text>
+<line x1="80.0" x2="80.0" y1="16" y2="296" class="grid"/>
+<text x="80.0" y="312" class="ax" text-anchor="middle">0</text>
+<line x1="176.0" x2="176.0" y1="16" y2="296" class="grid"/>
+<text x="176.0" y="312" class="ax" text-anchor="middle">10</text>
+<line x1="272.0" x2="272.0" y1="16" y2="296" class="grid"/>
+<text x="272.0" y="312" class="ax" text-anchor="middle">20</text>
+<line x1="368.0" x2="368.0" y1="16" y2="296" class="grid"/>
+<text x="368.0" y="312" class="ax" text-anchor="middle">30</text>
+<line x1="464.0" x2="464.0" y1="16" y2="296" class="grid"/>
+<text x="464.0" y="312" class="ax" text-anchor="middle">40</text>
+<line x1="560.0" x2="560.0" y1="16" y2="296" class="grid"/>
+<text x="560.0" y="312" class="ax" text-anchor="middle">50</text>
+<line x1="656.0" x2="656.0" y1="16" y2="296" class="grid"/>
+<text x="656.0" y="312" class="ax" text-anchor="middle">60</text>
+<text x="368.0" y="334" class="ax" text-anchor="middle">開始からの分</text>
+<text x="12" y="156.0" class="ax" text-anchor="middle" transform="rotate(-90 12 156.0)">その時点までの最高点(pass のみ)</text>
+<line x1="80" x2="80" y1="16" y2="296" class="axis"/><line x1="80" x2="656" y1="296" y2="296" class="axis"/>
+<line x1="676" x2="676" y1="16" y2="296" class="sep"/>
+<text x="710" y="312" class="ax" text-anchor="middle">再起動後</text>
+<path d="M95.8,291.0 L109.1,291.0L109.1,276.3 L122.6,276.3L122.6,276.3 L144.2,276.3L144.2,253.5 L158.2,253.5L158.2,245.0 L163.7,245.0L163.7,245.0 L175.2,245.0L175.2,245.0 L187.4,245.0L187.4,230.5 L206.2,230.5L206.2,208.7 L218.7,208.7L218.7,208.7 L243.5,208.7L243.5,208.7 L656.0,208.7" fill="none" stroke="#2a5bd7" stroke-width="2.0" stroke-dasharray="5 4" stroke-linejoin="round"><title>astra-empty-1</title></path>
+<circle cx="95.8" cy="291.0" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 1分 8,864点 pass</title></circle>
+<circle cx="109.1" cy="276.3" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 3分 35,248点 pass</title></circle>
+<circle cx="122.6" cy="282.4" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 4分 24,349点 pass</title></circle>
+<circle cx="144.2" cy="253.5" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 6分 75,901点 pass</title></circle>
+<circle cx="158.2" cy="245.0" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 8分 91,090点 pass</title></circle>
+<path d="M159.7,292.0L167.7,300.0M159.7,300.0L167.7,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-empty-1 8分 fail</title></path>
+<path d="M171.2,292.0L179.2,300.0M171.2,300.0L179.2,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-empty-1 9分 fail</title></path>
+<circle cx="187.4" cy="230.5" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 11分 117,021点 pass</title></circle>
+<circle cx="206.2" cy="208.7" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 13分 155,879点 pass</title></circle>
+<circle cx="218.7" cy="213.9" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 14分 146,584点 pass</title></circle>
+<circle cx="243.5" cy="213.1" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-empty-1 17分 148,026点 pass</title></circle>
+<path d="M696.0,207.7L702.0,213.7L696.0,219.7L690.0,213.7Z" fill="#2a5bd7" stroke="#222" stroke-width="1.2"><title>astra-empty-1 最終 146,993点 pass</title></path>
+<path d="M96.8,291.3 L112.2,291.3L112.2,261.6 L126.6,261.6L126.6,242.1 L145.8,242.1L145.8,242.1 L161.6,242.1L161.6,242.1 L178.1,242.1L178.1,236.8 L196.5,236.8L196.5,227.4 L210.7,227.4L210.7,227.4 L224.6,227.4L224.6,221.8 L253.9,221.8L253.9,221.4 L656.0,221.4" fill="none" stroke="#2a5bd7" stroke-width="2.0" stroke-dasharray="" stroke-linejoin="round"><title>astra-kawasaki-2</title></path>
+<circle cx="96.8" cy="291.3" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 1分 8,457点 pass</title></circle>
+<circle cx="112.2" cy="261.6" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 3分 61,462点 pass</title></circle>
+<circle cx="126.6" cy="242.1" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 4分 96,246点 pass</title></circle>
+<circle cx="145.8" cy="256.7" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 6分 70,251点 pass</title></circle>
+<circle cx="161.6" cy="242.7" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 8分 95,261点 pass</title></circle>
+<circle cx="178.1" cy="236.8" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 10分 105,766点 pass</title></circle>
+<circle cx="196.5" cy="227.4" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 12分 122,453点 pass</title></circle>
+<circle cx="210.7" cy="228.2" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 13分 121,017点 pass</title></circle>
+<circle cx="224.6" cy="221.8" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 15分 132,461点 pass</title></circle>
+<circle cx="253.9" cy="221.4" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-kawasaki-2 18分 133,163点 pass</title></circle>
+<path d="M696.0,216.0L702.0,222.0L696.0,228.0L690.0,222.0Z" fill="#2a5bd7" stroke="#222" stroke-width="1.2"><title>astra-kawasaki-2 最終 132,143点 pass</title></path>
+<path d="M95.2,291.1 L131.7,291.1L131.7,291.1 L133.6,291.1L133.6,291.1 L139.2,291.1L139.2,291.1 L156.2,291.1L156.2,150.2 L171.0,150.2L171.0,150.2 L176.5,150.2L176.5,150.2 L190.6,150.2L190.6,150.2 L209.8,150.2L209.8,149.0 L225.8,149.0L225.8,143.4 L238.4,143.4L238.4,143.4 L255.8,143.4L255.8,141.5 L261.0,141.5L261.0,141.5 L268.6,141.5L268.6,141.5 L283.2,141.5L283.2,141.5 L305.8,141.5L305.8,141.3 L656.0,141.3" fill="none" stroke="#2a5bd7" stroke-width="4.0" stroke-dasharray="" stroke-linejoin="round"><title>astra-seme-2</title></path>
+<circle cx="95.2" cy="291.1" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 1分 8,744点 pass</title></circle>
+<path d="M127.7,292.0L135.7,300.0M127.7,300.0L135.7,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 5分 fail</title></path>
+<path d="M129.6,292.0L137.6,300.0M129.6,300.0L137.6,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 5分 fail</title></path>
+<path d="M135.2,292.0L143.2,300.0M135.2,300.0L143.2,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 6分 fail</title></path>
+<circle cx="156.2" cy="150.2" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 7分 260,402点 pass</title></circle>
+<circle cx="171.0" cy="152.0" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 9分 257,130点 pass</title></circle>
+<path d="M172.5,292.0L180.5,300.0M172.5,300.0L180.5,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 10分 fail</title></path>
+<circle cx="190.6" cy="151.7" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 11分 257,761点 pass</title></circle>
+<circle cx="209.8" cy="149.0" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 13分 262,484点 pass</title></circle>
+<circle cx="225.8" cy="143.4" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 15分 272,440点 pass</title></circle>
+<path d="M234.4,292.0L242.4,300.0M234.4,300.0L242.4,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 16分 fail</title></path>
+<circle cx="255.8" cy="141.5" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 18分 275,978点 pass</title></circle>
+<path d="M257.0,292.0L265.0,300.0M257.0,300.0L265.0,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 18分 fail</title></path>
+<path d="M264.6,292.0L272.6,300.0M264.6,300.0L272.6,292.0" stroke="#2a5bd7" stroke-width="2" fill="none"><title>astra-seme-2 19分 fail</title></path>
+<circle cx="283.2" cy="142.5" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 21分 274,123点 pass</title></circle>
+<circle cx="305.8" cy="141.3" r="3.4" fill="#2a5bd7" stroke="#fff" stroke-width="1"><title>astra-seme-2 23分 276,198点 pass</title></circle>
+<path d="M696.0,135.4L702.0,141.4L696.0,147.4L690.0,141.4Z" fill="#2a5bd7" stroke="#222" stroke-width="1.2"><title>astra-seme-2 最終 276,147点 pass</title></path>
+<path d="M95.4,291.1 L168.2,291.1L168.2,126.6 L192.5,126.6L192.5,121.7 L217.6,121.7L217.6,121.7 L239.7,121.7L239.7,121.7 L265.3,121.7L265.3,121.7 L314.7,121.7L314.7,121.7 L317.1,121.7L317.1,121.7 L338.9,121.7L338.9,121.5 L361.9,121.5L361.9,121.1 L385.3,121.1L385.3,119.6 L408.0,119.6L408.0,119.6 L438.2,119.6L438.2,119.6 L527.4,119.6L527.4,111.3 L552.2,111.3L552.2,108.3 L576.5,108.3L576.5,108.3 L598.6,108.3L598.6,108.3 L624.6,108.3L624.6,108.3 L645.8,108.3L645.8,108.3 L656.0,108.3" fill="none" stroke="#d0643a" stroke-width="2.0" stroke-dasharray="5 4" stroke-linejoin="round"><title>opus-empty-1</title></path>
+<circle cx="95.4" cy="291.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 1分 8,736点 pass</title></circle>
+<circle cx="168.2" cy="126.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 9分 302,468点 pass</title></circle>
+<circle cx="192.5" cy="121.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 11分 311,294点 pass</title></circle>
+<circle cx="217.6" cy="126.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 14分 302,870点 pass</title></circle>
+<circle cx="239.7" cy="124.0" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 16分 307,076点 pass</title></circle>
+<circle cx="265.3" cy="125.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 19分 304,360点 pass</title></circle>
+<circle cx="314.7" cy="122.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 24分 309,632点 pass</title></circle>
+<path d="M313.1,292.0L321.1,300.0M313.1,300.0L321.1,292.0" stroke="#d0643a" stroke-width="2" fill="none"><title>opus-empty-1 24分 fail</title></path>
+<circle cx="338.9" cy="121.5" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 26分 311,610点 pass</title></circle>
+<circle cx="361.9" cy="121.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 29分 312,313点 pass</title></circle>
+<circle cx="385.3" cy="119.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 31分 314,945点 pass</title></circle>
+<circle cx="408.0" cy="120.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 34分 312,793点 pass</title></circle>
+<circle cx="438.2" cy="123.0" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 37分 308,964点 pass</title></circle>
+<circle cx="527.4" cy="111.3" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 46分 329,881点 pass</title></circle>
+<circle cx="552.2" cy="108.3" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 49分 335,121点 pass</title></circle>
+<circle cx="576.5" cy="109.0" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 51分 333,864点 pass</title></circle>
+<circle cx="598.6" cy="130.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 54分 295,205点 pass</title></circle>
+<circle cx="624.6" cy="114.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 56分 324,874点 pass</title></circle>
+<circle cx="645.8" cy="112.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-empty-1 58分 327,918点 pass</title></circle>
+<path d="M682.0,98.3L688.0,104.3L682.0,110.3L676.0,104.3Z" fill="#d0643a" stroke="#222" stroke-width="1.2"><title>opus-empty-1 最終 342,388点 pass</title></path>
+<path d="M94.9,291.1 L153.6,291.1L153.6,216.7 L168.0,216.7L168.0,216.7 L186.9,216.7L186.9,177.7 L203.2,177.7L203.2,173.8 L222.9,173.8L222.9,133.7 L236.8,133.7L236.8,123.1 L252.8,123.1L252.8,113.4 L274.7,113.4L274.7,113.2 L300.3,113.2L300.3,112.9 L325.4,112.9L325.4,112.9 L346.7,112.9L346.7,112.9 L369.8,112.9L369.8,112.4 L394.9,112.4L394.9,112.4 L419.7,112.4L419.7,105.7 L457.3,105.7L457.3,98.0 L480.5,98.0L480.5,98.0 L518.7,98.0L518.7,75.4 L543.0,75.4L543.0,73.8 L574.6,73.8L574.6,70.6 L629.1,70.6L629.1,70.6 L653.4,70.6L653.4,70.6 L656.0,70.6" fill="none" stroke="#d0643a" stroke-width="2.0" stroke-dasharray="" stroke-linejoin="round"><title>opus-kawasaki-1</title></path>
+<circle cx="94.9" cy="291.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 1分 8,675点 pass</title></circle>
+<circle cx="153.6" cy="216.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 7分 141,642点 pass</title></circle>
+<circle cx="168.0" cy="217.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 9分 139,709点 pass</title></circle>
+<circle cx="186.9" cy="177.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 11分 211,187点 pass</title></circle>
+<circle cx="203.2" cy="173.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 12分 218,247点 pass</title></circle>
+<circle cx="222.9" cy="133.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 14分 289,771点 pass</title></circle>
+<circle cx="236.8" cy="123.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 16分 308,832点 pass</title></circle>
+<circle cx="252.8" cy="113.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 18分 325,994点 pass</title></circle>
+<circle cx="274.7" cy="113.2" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 20分 326,346点 pass</title></circle>
+<circle cx="300.3" cy="112.9" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 22分 326,979点 pass</title></circle>
+<circle cx="325.4" cy="114.2" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 25分 324,609点 pass</title></circle>
+<circle cx="346.7" cy="115.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 27分 323,015点 pass</title></circle>
+<circle cx="369.8" cy="112.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 30分 327,831点 pass</title></circle>
+<circle cx="394.9" cy="226.0" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 32分 125,068点 pass</title></circle>
+<circle cx="419.7" cy="105.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 35分 339,812点 pass</title></circle>
+<circle cx="457.3" cy="98.0" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 39分 353,596点 pass</title></circle>
+<circle cx="480.5" cy="98.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 41分 353,343点 pass</title></circle>
+<circle cx="518.7" cy="75.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 45分 393,969点 pass</title></circle>
+<circle cx="543.0" cy="73.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 48分 396,869点 pass</title></circle>
+<circle cx="574.6" cy="70.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 51分 402,507点 pass</title></circle>
+<circle cx="629.1" cy="70.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 57分 402,422点 pass</title></circle>
+<circle cx="653.4" cy="83.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-kawasaki-1 59分 380,116点 pass</title></circle>
+<path d="M682.0,61.3L688.0,67.3L682.0,73.3L676.0,67.3Z" fill="#d0643a" stroke="#222" stroke-width="1.2"><title>opus-kawasaki-1 最終 408,390点 pass</title></path>
+<path d="M94.9,290.9 L153.3,290.9L153.3,290.9 L165.9,290.9L165.9,80.7 L179.2,80.7L179.2,80.7 L181.0,80.7L181.0,80.7 L193.1,80.7L193.1,80.7 L214.4,80.7L214.4,71.8 L240.3,71.8L240.3,43.6 L262.4,43.6L262.4,43.1 L283.4,43.1L283.4,43.1 L310.1,43.1L310.1,43.1 L333.4,43.1L333.4,43.1 L355.2,43.1L355.2,43.1 L362.6,43.1L362.6,43.1 L364.3,43.1L364.3,43.1 L401.1,43.1L401.1,41.9 L424.6,41.9L424.6,41.9 L458.1,41.9L458.1,36.2 L485.6,36.2L485.6,27.6 L507.8,27.6L507.8,27.6 L530.4,27.6L530.4,27.6 L557.4,27.6L557.4,26.7 L579.7,26.7L579.7,25.1 L602.9,25.1L602.9,22.2 L627.5,22.2L627.5,21.9 L649.9,21.9L649.9,21.9 L656.0,21.9" fill="none" stroke="#d0643a" stroke-width="4.0" stroke-dasharray="" stroke-linejoin="round"><title>opus-seme-1</title></path>
+<circle cx="94.9" cy="290.9" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 1分 9,043点 pass</title></circle>
+<path d="M149.3,292.0L157.3,300.0M149.3,300.0L157.3,292.0" stroke="#d0643a" stroke-width="2" fill="none"><title>opus-seme-1 7分 fail</title></path>
+<circle cx="165.9" cy="80.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 8分 384,414点 pass</title></circle>
+<circle cx="179.2" cy="82.4" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 10分 381,463点 pass</title></circle>
+<path d="M177.0,292.0L185.0,300.0M177.0,300.0L185.0,292.0" stroke="#d0643a" stroke-width="2" fill="none"><title>opus-seme-1 10分 fail</title></path>
+<circle cx="193.1" cy="86.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 11分 373,780点 pass</title></circle>
+<circle cx="214.4" cy="71.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 14分 400,390点 pass</title></circle>
+<circle cx="240.3" cy="43.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 16分 450,644点 pass</title></circle>
+<circle cx="262.4" cy="43.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 19分 451,593点 pass</title></circle>
+<circle cx="283.4" cy="46.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 21分 445,164点 pass</title></circle>
+<circle cx="310.1" cy="43.3" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 23分 451,268点 pass</title></circle>
+<circle cx="333.4" cy="43.2" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 26分 451,455点 pass</title></circle>
+<circle cx="355.2" cy="45.5" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 28分 447,296点 pass</title></circle>
+<path d="M358.6,292.0L366.6,300.0M358.6,300.0L366.6,292.0" stroke="#d0643a" stroke-width="2" fill="none"><title>opus-seme-1 29分 fail</title></path>
+<path d="M360.3,292.0L368.3,300.0M360.3,300.0L368.3,292.0" stroke="#d0643a" stroke-width="2" fill="none"><title>opus-seme-1 29分 fail</title></path>
+<circle cx="401.1" cy="41.9" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 33分 453,678点 pass</title></circle>
+<circle cx="424.6" cy="44.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 35分 448,923点 pass</title></circle>
+<circle cx="458.1" cy="36.2" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 39分 463,914点 pass</title></circle>
+<circle cx="485.6" cy="27.6" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 42分 479,256点 pass</title></circle>
+<circle cx="507.8" cy="28.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 44分 477,194点 pass</title></circle>
+<circle cx="530.4" cy="29.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 46分 475,602点 pass</title></circle>
+<circle cx="557.4" cy="26.7" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 49分 480,846点 pass</title></circle>
+<circle cx="579.7" cy="25.1" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 52分 483,743点 pass</title></circle>
+<circle cx="602.9" cy="22.2" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 54分 488,898点 pass</title></circle>
+<circle cx="627.5" cy="21.9" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 57分 489,423点 pass</title></circle>
+<circle cx="649.9" cy="24.8" r="3.4" fill="#d0643a" stroke="#fff" stroke-width="1"><title>opus-seme-1 59分 484,278点 pass</title></circle>
+<path d="M682.0,19.4L688.0,25.4L682.0,31.4L676.0,25.4Z" fill="#d0643a" stroke="#222" stroke-width="1.2"><title>opus-seme-1 最終 483,230点 pass</title></path>
+<path d="M96.0,291.3 L109.9,291.3L109.9,278.6 L124.8,278.6L124.8,244.4 L136.5,244.4L136.5,240.9 L155.4,240.9L155.4,240.9 L169.4,240.9L169.4,240.4 L190.7,240.4L190.7,219.6 L212.6,219.6L212.6,192.1 L218.4,192.1L218.4,192.1 L239.5,192.1L239.5,192.1 L254.4,192.1L254.4,172.4 L274.2,172.4L274.2,172.4 L305.6,172.4L305.6,172.0 L656.0,172.0" fill="none" stroke="#2f8a57" stroke-width="2.0" stroke-dasharray="5 4" stroke-linejoin="round"><title>sol-empty-1</title></path>
+<circle cx="96.0" cy="291.3" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 1分 8,352点 pass</title></circle>
+<circle cx="109.9" cy="278.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 3分 30,984点 pass</title></circle>
+<circle cx="124.8" cy="244.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 4分 92,133点 pass</title></circle>
+<circle cx="136.5" cy="240.9" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 5分 98,443点 pass</title></circle>
+<circle cx="155.4" cy="254.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 7分 74,999点 pass</title></circle>
+<circle cx="169.4" cy="240.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 9分 99,367点 pass</title></circle>
+<circle cx="190.7" cy="219.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 11分 136,457点 pass</title></circle>
+<circle cx="212.6" cy="192.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 13分 185,613点 pass</title></circle>
+<path d="M214.4,292.0L222.4,300.0M214.4,300.0L222.4,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-empty-1 14分 fail</title></path>
+<path d="M235.5,292.0L243.5,300.0M235.5,300.0L243.5,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-empty-1 16分 fail</title></path>
+<circle cx="254.4" cy="172.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 18分 220,701点 pass</title></circle>
+<circle cx="274.2" cy="173.9" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 20分 218,073点 pass</title></circle>
+<circle cx="305.6" cy="172.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-empty-1 23分 221,477点 pass</title></circle>
+<path d="M710.0,162.7L716.0,168.7L710.0,174.7L704.0,168.7Z" fill="#2f8a57" stroke="#222" stroke-width="1.2"><title>sol-empty-1 最終 227,292点 pass</title></path>
+<path d="M96.8,291.0 L110.6,291.0L110.6,280.7 L125.4,280.7L125.4,276.1 L137.1,276.1L137.1,252.8 L154.4,252.8L154.4,252.8 L168.0,252.8L168.0,252.8 L180.0,252.8L180.0,252.8 L197.0,252.8L197.0,249.4 L213.4,249.4L213.4,246.1 L230.7,246.1L230.7,228.4 L247.5,228.4L247.5,214.4 L260.2,214.4L260.2,212.9 L276.0,212.9L276.0,206.4 L293.6,206.4L293.6,178.8 L307.5,178.8L307.5,175.8 L311.5,175.8L311.5,175.8 L326.4,175.8L326.4,175.8 L358.9,175.8L358.9,175.8 L377.8,175.8L377.8,171.6 L396.3,171.6L396.3,171.6 L420.8,171.6L420.8,171.6 L459.0,171.6L459.0,171.6 L656.0,171.6" fill="none" stroke="#2f8a57" stroke-width="2.0" stroke-dasharray="" stroke-linejoin="round"><title>sol-kawasaki-1</title></path>
+<circle cx="96.8" cy="291.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 1分 8,869点 pass</title></circle>
+<circle cx="110.6" cy="280.7" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 3分 27,329点 pass</title></circle>
+<circle cx="125.4" cy="276.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 4分 35,476点 pass</title></circle>
+<circle cx="137.1" cy="252.8" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 5分 77,054点 pass</title></circle>
+<circle cx="154.4" cy="271.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 7分 44,603点 pass</title></circle>
+<circle cx="168.0" cy="269.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 9分 47,954点 pass</title></circle>
+<circle cx="180.0" cy="271.2" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 10分 44,290点 pass</title></circle>
+<circle cx="197.0" cy="249.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 12分 83,265点 pass</title></circle>
+<circle cx="213.4" cy="246.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 13分 89,084点 pass</title></circle>
+<circle cx="230.7" cy="228.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 15分 120,802点 pass</title></circle>
+<circle cx="247.5" cy="214.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 17分 145,707点 pass</title></circle>
+<circle cx="260.2" cy="212.9" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 18分 148,452点 pass</title></circle>
+<circle cx="276.0" cy="206.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 20分 159,950点 pass</title></circle>
+<circle cx="293.6" cy="178.8" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 22分 209,349点 pass</title></circle>
+<circle cx="307.5" cy="175.8" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 23分 214,727点 pass</title></circle>
+<path d="M307.5,292.0L315.5,300.0M307.5,300.0L315.5,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-kawasaki-1 24分 fail</title></path>
+<circle cx="326.4" cy="184.9" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 25分 198,323点 pass</title></circle>
+<circle cx="358.9" cy="181.2" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 29分 204,993点 pass</title></circle>
+<circle cx="377.8" cy="171.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 31分 222,203点 pass</title></circle>
+<circle cx="396.3" cy="182.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 32分 203,420点 pass</title></circle>
+<circle cx="420.8" cy="175.7" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 35分 214,761点 pass</title></circle>
+<circle cx="459.0" cy="172.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-kawasaki-1 39分 220,303点 pass</title></circle>
+<path d="M710.0,162.5L716.0,168.5L710.0,174.5L704.0,168.5Z" fill="#2f8a57" stroke="#222" stroke-width="1.2"><title>sol-kawasaki-1 最終 227,657点 pass</title></path>
+<path d="M95.4,290.9 L123.4,290.9L123.4,274.7 L140.0,274.7L140.0,274.6 L153.9,274.6L153.9,209.6 L181.3,209.6L181.3,174.4 L202.7,174.4L202.7,174.4 L220.5,174.4L220.5,168.6 L229.6,168.6L229.6,168.6 L241.8,168.6L241.8,166.6 L258.9,166.6L258.9,159.3 L270.1,159.3L270.1,158.6 L282.1,158.6L282.1,158.6 L301.6,158.6L301.6,143.0 L315.4,143.0L315.4,142.0 L349.8,142.0L349.8,128.4 L357.1,128.4L357.1,128.4 L392.5,128.4L392.5,128.4 L411.7,128.4L411.7,128.4 L429.6,128.4L429.6,127.8 L452.2,127.8L452.2,115.1 L501.3,115.1L501.3,115.1 L656.0,115.1" fill="none" stroke="#2f8a57" stroke-width="4.0" stroke-dasharray="" stroke-linejoin="round"><title>sol-seme-1</title></path>
+<circle cx="95.4" cy="290.9" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 1分 9,042点 pass</title></circle>
+<circle cx="123.4" cy="274.7" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 4分 37,984点 pass</title></circle>
+<circle cx="140.0" cy="274.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 6分 38,170点 pass</title></circle>
+<circle cx="153.9" cy="209.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 7分 154,211点 pass</title></circle>
+<circle cx="181.3" cy="174.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 10分 217,200点 pass</title></circle>
+<circle cx="202.7" cy="186.2" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 12分 196,110点 pass</title></circle>
+<circle cx="220.5" cy="168.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 14分 227,493点 pass</title></circle>
+<path d="M225.6,292.0L233.6,300.0M225.6,300.0L233.6,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-seme-1 15分 fail</title></path>
+<circle cx="241.8" cy="166.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 16分 230,997点 pass</title></circle>
+<circle cx="258.9" cy="159.3" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 18分 244,105点 pass</title></circle>
+<circle cx="270.1" cy="158.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 19分 245,440点 pass</title></circle>
+<path d="M278.1,292.0L286.1,300.0M278.1,300.0L286.1,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-seme-1 21分 fail</title></path>
+<circle cx="301.6" cy="143.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 23分 273,137点 pass</title></circle>
+<circle cx="315.4" cy="142.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 24分 274,943点 pass</title></circle>
+<circle cx="349.8" cy="128.4" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 28分 299,291点 pass</title></circle>
+<path d="M353.1,292.0L361.1,300.0M353.1,300.0L361.1,292.0" stroke="#2f8a57" stroke-width="2" fill="none"><title>sol-seme-1 28分 fail</title></path>
+<circle cx="392.5" cy="130.6" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 32分 295,412点 pass</title></circle>
+<circle cx="411.7" cy="132.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 34分 292,709点 pass</title></circle>
+<circle cx="429.6" cy="127.8" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 36分 300,421点 pass</title></circle>
+<circle cx="452.2" cy="115.1" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 38分 323,014点 pass</title></circle>
+<circle cx="501.3" cy="117.0" r="3.4" fill="#2f8a57" stroke="#fff" stroke-width="1"><title>sol-seme-1 43分 319,715点 pass</title></circle>
+<path d="M710.0,106.4L716.0,112.4L710.0,118.4L704.0,112.4Z" fill="#2f8a57" stroke="#222" stroke-width="1.2"><title>sol-seme-1 最終 327,879点 pass</title></path>
+<line x1="80" x2="104" y1="355" y2="355" stroke="#d0643a" stroke-width="3"/><text x="110" y="359" class="lg">Opus 5.5(Claude Code)</text>
+<line x1="280" x2="304" y1="355" y2="355" stroke="#2f8a57" stroke-width="3"/><text x="310" y="359" class="lg">GPT-6.1-Sol(Codex)</text>
+<line x1="480" x2="504" y1="355" y2="355" stroke="#2a5bd7" stroke-width="3"/><text x="510" y="359" class="lg">GPT-6-Astra(Codex)</text>
+<line x1="80" x2="104" y1="381" y2="381" stroke="#5b6677" stroke-width="2" stroke-dasharray="5 4"/><text x="110" y="385" class="lg">素(点線)</text>
+<line x1="250" x2="274" y1="381" y2="381" stroke="#5b6677" stroke-width="2" stroke-dasharray=""/><text x="280" y="385" class="lg">記事の要約(実線)</text>
+<line x1="420" x2="444" y1="381" y2="381" stroke="#5b6677" stroke-width="4" stroke-dasharray=""/><text x="450" y="385" class="lg">攻め(太い実線)</text>
+<text x="600" y="385" class="lg">◆ 再起動後の最終ベンチ</text>
+</svg>

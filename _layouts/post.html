@@ -5,9 +5,6 @@ layout: default
 <article class="post">
   <header class="post-header">
     <p class="post-date">{{ page.date | date: "%Y-%m-%d" }}</p>
-    {% if page.full_ai %}
-      <p class="full-ai-ribbon full-ai-ribbon--title">Full AI</p>
-    {% endif %}
     <h1>
       {{ page.title }}
       {% assign bookmark_url = page.hatena_bookmark_url | default: page.source_url %}
@@ -39,9 +36,8 @@ layout: default
       <aside class="full-ai-notice" aria-label="Full AI article notice">
         <span class="full-ai-notice__badge" aria-hidden="true">AI</span>
         <div class="full-ai-notice__body">
-          <p class="full-ai-notice__title">この記事はすべてAIが執筆しました</p>
+          <p class="full-ai-notice__title">この記事はすべて{{ page.full_ai_model | default: "gpt-5.5" }}が執筆しました</p>
           <p class="full-ai-notice__text">ユーザーの意向を取り入れつつ、実環境で実際に検証した内容だけを掲載しています。</p>
-          <p class="full-ai-notice__model">執筆モデル <code>{{ page.full_ai_model | default: "gpt-5.5" }}</code></p>
         </div>
       </aside>
     {% endif %}
