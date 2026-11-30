@@ -10,11 +10,6 @@ hide_sidebar: true
 {% assign news_days = news_items | group_by: "date" %}
 {% assign weekdays = "日,月,火,水,木,金,土" | split: "," %}
 
-<div class="news-intro">
-  <h2 class="news-intro__title">ニュース</h2>
-  <p>{{ page.description }}</p>
-</div>
-
 <nav class="news-filter" aria-label="タグで絞り込む" data-news-filter hidden>
   <button type="button" class="news-filter__tag is-active" data-tag="all" aria-pressed="true">すべて <span>{{ news_items.size }}</span></button>
   {% for tag in site.data.news_tags %}

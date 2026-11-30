@@ -21,7 +21,6 @@
       <div class="inner header-inner">
         <div class="site-title-block">
           <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-          <p>{{ site.description }}</p>
         </div>
         <nav class="site-switch" aria-label="Switch between Blog and News">
           <a class="site-switch__item{% unless page.section == 'news' %} is-active{% endunless %}" href="{{ '/' | relative_url }}"{% unless page.section == 'news' %} aria-current="page"{% endunless %}>Blog</a>
