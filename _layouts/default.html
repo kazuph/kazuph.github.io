@@ -23,9 +23,9 @@
           <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
           <p>{{ site.description }}</p>
         </div>
-        <nav class="site-switch" aria-label="ブログとニュースの切り替え">
-          <a class="site-switch__item{% unless page.section == 'news' %} is-active{% endunless %}" href="{{ '/' | relative_url }}"{% unless page.section == 'news' %} aria-current="page"{% endunless %}>ブログ</a>
-          <a class="site-switch__item{% if page.section == 'news' %} is-active{% endif %}" href="{{ '/news/' | relative_url }}"{% if page.section == 'news' %} aria-current="page"{% endif %}>ニュース</a>
+        <nav class="site-switch" aria-label="Switch between Blog and News">
+          <a class="site-switch__item{% unless page.section == 'news' %} is-active{% endunless %}" href="{{ '/' | relative_url }}"{% unless page.section == 'news' %} aria-current="page"{% endunless %}>Blog</a>
+          <a class="site-switch__item{% if page.section == 'news' %} is-active{% endif %}" href="{{ '/news/' | relative_url }}"{% if page.section == 'news' %} aria-current="page"{% endif %}>News</a>
         </nav>
       </div>
     </header>
