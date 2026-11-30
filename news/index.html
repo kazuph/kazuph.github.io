@@ -1,0 +1,91 @@
+---
+layout: default
+title: ニュース
+description: AI、開発ツール、3Dプリンター、電子工作まわりの新しい発表を、1件1枚のカードで新しい順に並べています。
+permalink: /news/
+section: news
+hide_sidebar: true
+---
+{% assign news_items = site.data.news | sort: "date" | reverse %}
+{% assign news_days = news_items | group_by: "date" %}
+{% assign weekdays = "日,月,火,水,木,金,土" | split: "," %}
+
+<div class="news-intro">
+  <h2 class="news-intro__title">ニュース</h2>
+  <p>{{ page.description }}</p>
+</div>
+
+<nav class="news-filter" aria-label="タグで絞り込む" data-news-filter hidden>
+  <button type="button" class="news-filter__tag is-active" data-tag="all" aria-pressed="true">すべて <span>{{ news_items.size }}</span></button>
+  {% for tag in site.data.news_tags %}
+    {% assign tag_key = tag[0] %}
+    {% assign tag_count = 0 %}
+    {% for item in news_items %}{% if item.tags contains tag_key %}{% assign tag_count = tag_count | plus: 1 %}{% endif %}{% endfor %}
+    {% if tag_count > 0 %}
+      <button type="button" class="news-filter__tag" data-tag="{{ tag_key }}" aria-pressed="false" style="--tag-color: {{ tag[1].color }}">{{ tag[1].label }} <span>{{ tag_count }}</span></button>
+    {% endif %}
+  {% endfor %}
+</nav>
+
+{% for day in news_days %}
+  {% assign weekday_index = day.name | date: "%w" | plus: 0 %}
+  <section class="news-day" data-news-day>
+    <h2 class="news-day__date"><time datetime="{{ day.name }}">{{ day.name | date: "%Y年%-m月%-d日" }}（{{ weekdays[weekday_index] }}）</time></h2>
+    <div class="news-grid">
+      {% for item in day.items %}
+        {% assign first_tag = item.tags | first %}
+        {% assign first_tag_info = site.data.news_tags[first_tag] %}
+        {% assign primary_url = item.links | first %}
+        <article class="news-card" data-tags="{{ item.tags | join: ' ' }}" style="--tag-color: {{ first_tag_info.color | default: '#64748b' }}">
+          <ul class="news-card__tags">
+            {% for tag_key in item.tags %}
+              {% assign tag_info = site.data.news_tags[tag_key] %}
+              <li class="news-tag" style="--tag-color: {{ tag_info.color | default: '#64748b' }}">{{ tag_info.label | default: tag_key }}</li>
+            {% endfor %}
+          </ul>
+          <h3 class="news-card__title"><a href="{{ primary_url }}">{{ item.title }}</a></h3>
+          <p class="news-card__meta">{{ item.org }}</p>
+          <p class="news-card__summary">{{ item.summary }}</p>
+          {% if item.note %}
+            <p class="news-card__note">{{ item.note }}</p>
+          {% endif %}
+          <ul class="news-card__links">
+            {% for url in item.links %}
+              {% assign host = url | split: "/" %}
+              <li><a href="{{ url }}">{{ host[2] | remove_first: "www." }}</a></li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+
+<script>
+  (() => {
+    const filter = document.querySelector('[data-news-filter]');
+    if (!filter) return;
+    filter.hidden = false;
+    const buttons = [...filter.querySelectorAll('[data-tag]')];
+    const cards = [...document.querySelectorAll('.news-card')];
+    const days = [...document.querySelectorAll('[data-news-day]')];
+
+    const apply = (tag) => {
+      buttons.forEach((button) => {
+        const active = button.dataset.tag === tag;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach((card) => {
+        card.hidden = tag !== 'all' && !card.dataset.tags.split(' ').includes(tag);
+      });
+      days.forEach((day) => {
+        day.hidden = !day.querySelector('.news-card:not([hidden])');
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => apply(button.dataset.tag));
+    });
+  })();
+</script>

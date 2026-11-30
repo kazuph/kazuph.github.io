@@ -1,0 +1,40 @@
+# ニュースカードのタグ。key は _data/news.yml の tags に書く値。
+model:
+  label: AIモデル
+  color: "#2563eb"
+agent:
+  label: コーディングエージェント
+  color: "#7c3aed"
+service:
+  label: AIサービス・アプリ
+  color: "#0891b2"
+devtool:
+  label: 開発ツール・API
+  color: "#0f766e"
+research:
+  label: 研究・数学
+  color: "#4f46e5"
+eval:
+  label: 評価・ベンチマーク
+  color: "#9333ea"
+security:
+  label: セキュリティ
+  color: "#dc2626"
+business:
+  label: ビジネス・企業
+  color: "#b45309"
+hardware:
+  label: 3Dプリンター・ハード
+  color: "#ea580c"
+maker:
+  label: ESP32・電子工作
+  color: "#16a34a"
+media:
+  label: 画像・音声・動画
+  color: "#db2777"
+web:
+  label: ブラウザ・Web
+  color: "#0284c7"
+other:
+  label: その他
+  color: "#64748b"

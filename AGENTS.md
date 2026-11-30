@@ -8,6 +8,11 @@
 - 既存の `presentation/` 配下の HTML スライドは資産として維持する。
 - スライド一覧は `_data/slides.yml` で管理し、サイドバーに表示する。
 
+## ニュース（/news/）
+
+- `_data/news.yml` に1件1項目で追記する。形式とタグは README.md の「News」と `_data/news_tags.yml` に従う。
+- 特定の人の投稿を追う話題は載せない。数字と事実は一次情報に書かれたものだけを使い、未確認のことは `note` に未確認と書く。
+
 ## 記事作成
 
 - Markdown 記事は `_posts/YYYY-MM-DD-slug.md` に追加する。
