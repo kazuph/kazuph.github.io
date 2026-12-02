@@ -959,3 +959,76 @@
   summary: "Linuxのアプリを作り直さずに、小さな仮想マシン（マイクロVM）に入れて動かす仕組みです。間にUnikraftを挟むことで、PythonやNode.jsなどがそのまま入ります。AIエージェントが書いたコードを動かす使い捨ての箱に使えます。"
   links:
     - "https://www.cncf.io/blog/2026/11/09/run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/"
+- date: "2026-12-03"
+  title: "Gemini 4 Live / Gemini 4 Live Translate"
+  org: "Google"
+  tags: [model, media]
+  summary: "音声で会話するモデルと、話した言葉をその場で通訳するモデルです。Gemini 4 Liveは、話しかけてから声が返るまでが0.39秒で、前の世代の1秒超から3倍以上速くなり、考える深さを場面ごとに選べます。Gemini 4 Live Translateは、70以上の言語で通訳の出だしを3秒超から2秒未満に縮め、Google翻訳のアプリとGoogle Meetで配信が始まりました。"
+  note: "速さとTau Voice v2の79.6%はGoogle自身の測定です。APIの料金は3.8 Liveと同じです。日本語の対応は、発表文に言語の一覧がなく未確認です。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    - "https://aistudio.google.com/docs/models/gemini-4-live"
+- date: "2026-12-03"
+  title: "Devin GPU support"
+  org: "Cognition"
+  tags: [agent]
+  summary: "AIエージェントDevinのクラウドの作業用マシン（UbuntuとWindows）に、NVIDIA T4（16GB）を1枚まるごと付けられるようになりました。Unity、Unreal Engine、Godotのゲームを、Devinが自分で動かし、画面を見て直せます。公式の例では、Devinが作ったMinecraftのMODが、CPUではカクカク、T4では滑らかに動きます。"
+  note: "条件を満たす有料のプランだけで、NVIDIAのドライバーは自分で入れます。GPUの時間あたりの料金は未確認です。"
+  links:
+    - "https://devin.ai/blog/devin-gets-a-gpu"
+    - "https://docs.devin.ai/onboard-devin/environment/gpu-support"
+- date: "2026-12-03"
+  title: "How Perplexity defended against an autonomous AI attacker"
+  org: "Perplexity"
+  tags: [security]
+  summary: "自動で動くAIエージェントが、Perplexityのクラウドの鍵とAIサービスの鍵を狙った攻撃の報告です。11/2には13分で約4万8,000回のアクセスがあり、Perplexityは自社のエージェントComputerで使い捨てのアカウントを1つの攻撃にまとめ、全部の試みを止めました。攻撃者のサーバーからは、オープンソースのCairnで攻撃を回していたことと、ほかの2社への侵入も見つかりました。"
+  note: "数字と経緯はPerplexity自身の報告です。ほかの2社の名前と、攻撃者が使ったモデルは分かっていません。"
+  links:
+    - "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+- date: "2026-12-02"
+  title: "Fortnite on Linux（EAC Linux v2）"
+  org: "Epic Games"
+  tags: [other]
+  summary: "Windows版のFortniteを、Protonを通してLinuxで遊べるベータ版が出ました。チート対策のEAC Linux v2は、カーネルのモジュールを入れず、Secure Boot、TPM 2.0、IOMMUなどLinuxに元からある仕組みと、eBPFの処理で守ります。Bazzite、CachyOS、Fedora、Omarchy、Ubuntuで確認済みです。"
+  note: "大会には出られず、Steam DeckとSteam Machineでは動きません。BIOSでSecure BootなどをONにする必要があります。"
+  links:
+    - "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta"
+- date: "2026-12-03"
+  title: "Wellbeing and AI use: a study of 2,000 Claude users"
+  org: "Anthropic"
+  tags: [research]
+  summary: "Claudeの利用者約2,000人に生活の満足度など4つを聞き、半年後に624人へもう一度聞いた調査です。目的を決めて使う人ほど4つとも高く、Claudeを使った時間の長さはほとんど関係がありませんでした。自分の力への自信は半年で4.21から4.12に下がり、18〜24歳では0.27下がりました。"
+  note: "お金を払って参加してもらった観察の調査で、原因と結果は分かりません。参加者はよく使う人と有料の利用者に寄っています。"
+  links:
+    - "https://www.anthropic.com/research/wellbeing-ai-use"
+- date: "2026-12-02"
+  title: "dots in ChatGPT Plus（EEA・英国・スイスにも拡大）"
+  org: "OpenAI"
+  tags: [service]
+  summary: "先回りして用事を片付けるアシスタントdotsが、ChatGPT Plusでも世界中で使えるようになりました。これまで対象外だったEEA、英国、スイスでも、Plus、Pro、Businessで使えます。Enterpriseでは最初からONで、1/13まで追加料金なしで試せます。"
+  note: "dotsがCodexやChatGPT Workで動かした作業は、いつものプランの利用枠から引かれます。"
+  links:
+    - "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+- date: "2026-12-03"
+  title: "AWS AI Factories with Claude and OpenAI models"
+  org: "AWS"
+  tags: [business]
+  summary: "AWSが企業のデータセンターに置いて管理するAI Factoriesで、ClaudeとOpenAIのモデルを、Amazon BedrockのAPIのまま動かせるようになりました。推論は企業の建物の中で行われ、AWS Nitro Systemで、AWSの運用者もモデルの会社もデータに触れない作りです。"
+  note: "使えるモデルは国や地域で変わります。"
+  links:
+    - "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    - "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+- date: "2026-12-03"
+  title: "Visual Studio Code 1.149"
+  org: "Microsoft"
+  tags: [devtool]
+  summary: "GPUで描く滑らかなスクロールと、WebAssemblyを使った速い色分けを、選んで試せるようになりました。PDFをVS Codeの中で開いて検索や差分の表示ができ、/security-review でパスワードのような形の決まっていない秘密も探せます。"
+  links:
+    - "https://code.visualstudio.com/updates"
+- date: "2026-12-02"
+  title: "The demand for frontier intelligence"
+  org: "OpenAI"
+  tags: [research]
+  summary: "ChatGPT BusinessとEnterpriseの利用者が、考える時間の長い上位のモデルに送る依頼は、4/20から11/22までに1人あたり3.5倍になりました。全部の依頼の伸びは1.4倍です。エンジニアやITの部署ほど上位のモデルをよく使い、GDPvalで伸びの大きい部署ほど利用も早く伸びていました（相関0.34）。"
+  links:
+    - "https://openai.com/index/the-demand-for-frontier-intelligence/"
