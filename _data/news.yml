@@ -1032,3 +1032,87 @@
   summary: "ChatGPT BusinessとEnterpriseの利用者が、考える時間の長い上位のモデルに送る依頼は、4/20から11/22までに1人あたり3.5倍になりました。全部の依頼の伸びは1.4倍です。エンジニアやITの部署ほど上位のモデルをよく使い、GDPvalで伸びの大きい部署ほど利用も早く伸びていました（相関0.34）。"
   links:
     - "https://openai.com/index/the-demand-for-frontier-intelligence/"
+- date: "2026-12-04"
+  title: "MiniMax M4"
+  org: "MiniMax"
+  tags: [model]
+  summary: "中国のMiniMaxが、全体で2.74兆パラメーター、1語ごとに動くのは660億、100万トークンを読める旗艦モデルを出しました。新しい注意の仕組みMSA2で1語あたりのメモリーを前の版の4分の1にし、残りの多くをSSDに逃がして、HuaweiのAscend 950DTのようなメモリー（HBM）の少ないチップでも速く動かします。料金は100万トークンあたり入力0.8ドル・出力3.1ドルです。"
+  note: "重みは未公開で、公式は「数週間のうちに」とだけ書いています。ライセンスも未発表です。性能と速さの数字はMiniMax自身の測定です。"
+  links:
+    - "https://www.minimax.io/blog/m4"
+    - "https://github.com/MiniMax-AI/MiniMax-M4"
+- date: "2026-12-03"
+  title: "Mistral Crash Dynamics (Crashtral)"
+  org: "Mistral AI"
+  tags: [model, research]
+  summary: "車の正面衝突で、車体がどう潰れ、どこにどれだけ力がかかるかを数秒で予測する物理のモデルです。これまでの有限要素法の計算は、1回に数百〜数千のCPUコアで数時間〜数日かかっていました。8車種・4万回分の計算で学んだ15億パラメーターのモデルは、車ごとの専用のモデルより変形の予測が2.7%正確でした。"
+  note: "試験版で、重みは2027年1月にHugging Faceで公開する予定です。対象は固い壁への正面衝突だけで、実際の開発より粗い網目のデータで学んでいます。"
+  links:
+    - "https://mistral.ai/news/mistral-crash-dynamics/"
+    - "https://arxiv.org/abs/2612.04257"
+- date: "2026-12-03"
+  title: "Forma"
+  org: "wrong-nebula"
+  tags: [devtool, maker]
+  summary: "AIエージェントに3Dの形を作らせるための、Rustだけで書いたモデリングのエンジンです。短い式で箱や穴、面取り、ねじを書き、GLB、STL、3MF、STEPで書き出し、4方向の画像と寸法入りの図面も作ります。MCPサーバーとして使え、READMEの測定ではBlenderを裏で動かす方法より約77倍速く、AIが使うトークンは平均で3.5分の1でした。"
+  note: "12/3に公開された個人の開発者のリポジトリで、数字はREADMEの自己測定です。STEPは平らな面だけで、円柱や曲面（NURBS）は持てません。ライセンスはGPL-3.0です。"
+  links:
+    - "https://github.com/wrong-nebula/forma"
+- date: "2026-12-04"
+  title: "MedGemma 2"
+  org: "Google Research"
+  tags: [model]
+  summary: "Gemma 4を元にした医療向けの重み公開モデルです。電子カルテを調べる命令（FHIR、SQL）を書いて呼び出し、臨床の点数をPythonで計算し、答えに病院の指針の文を引いて付けます。サーバー向けの26B MoEと、ネットにつながない端末でも動くE4Bの2つです。"
+  note: "医師の確認を前提にした開発者向けのモデルで、診断の製品ではありません。ライセンスはHugging Faceで「other」（Health AI Developer Foundationsの条件）です。点数はGoogle自身の測定です。"
+  links:
+    - "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    - "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+- date: "2026-12-04"
+  title: "Cognition at $78B"
+  org: "Cognition"
+  tags: [business, agent]
+  summary: "Devinを作るCognitionが、評価額780億ドルで30億ドル超を集めました。9月の前回の調達から、年あたりの売上の見込みは約9億ドルから14億ドル超に増え、毎日マージされるDevinのプルリクエストは95%増えています。今はDevinの作業の約2割がセキュリティの仕事です。"
+  note: "数字は会社の発表です。前回の評価額480億ドルなどは報道で、公式のブログには書かれていません。"
+  links:
+    - "https://cognition.com/blog/cognition-at-78b"
+- date: "2026-12-03"
+  title: "Project Quantum Leap"
+  org: "Cloudflare"
+  tags: [security]
+  summary: "Cloudflareが、全製品と社内の仕組みを耐量子暗号（量子コンピューターでも解けないように作った暗号）に移す期限を、2029年から2027年に早めました。理由に、米国政府の12/2の共同声明と、AIで暗号の研究が速まったことを挙げています。2027年の初めに、耐量子のMTC証明書を無料で出し始めます。"
+  note: "ブラウザからCloudflareへの接続の73%は、すでに耐量子暗号で守られています。証明書（相手が本物かの確認）の移行はこれからです。"
+  links:
+    - "https://blog.cloudflare.com/project-quantum-leap/"
+- date: "2026-12-04"
+  title: "MAI Transcribe 2.5"
+  org: "Microsoft AI"
+  tags: [model, media]
+  summary: "音声を文字にするモデルの新版です。1時間の音声を6秒未満で文字にし、聞き間違えやすい言葉を最大1万語まで先に教えられます。前の版より、60言語での誤りを23%減らし、話している人の聞き分けも良くなりました。料金は前と同じ1時間0.10ドルです。"
+  note: "精度と速さの比較はMicrosoft自身の測定と、Artificial Analysisの数字です。日本語の精度は未確認です。"
+  links:
+    - "https://microsoft.ai/news/mai-transcribe-2-5/"
+- date: "2026-12-02"
+  title: "Claude for Apple Watch"
+  org: "Anthropic"
+  tags: [service]
+  summary: "Apple Watchに話しかけて、Claudeと声で会話できるアプリです。無料を含む全プランで使え、Claudeが道具を使う前の許可も腕時計で出せます。一度設定すれば、Wi-Fiか携帯の回線があれば、iPhoneが近くになくても使えます。"
+  note: "watchOS 26以降と、最新のClaudeのiPhoneアプリが要ります。Enterpriseでは最初は無効で、管理者が有効にします。"
+  links:
+    - "https://claude.com/changelog/claude-comes-to-apple-watch"
+    - "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+- date: "2026-12-03"
+  title: "Mistral output marking and detection"
+  org: "Mistral AI"
+  tags: [service, security]
+  summary: "Mistralで作った文章やファイルに見えないしるしを付け、AIが作ったものかを調べられるようにしました。コーディングツールのVibeでは最初から付き、APIでは頼んだときだけ付きます。判定は専用のAPIで、文章かファイルを送って調べます。"
+  note: "しるしを消されたときにどこまで見分けられるかは未確認です。"
+  links:
+    - "https://docs.mistral.ai/inference/watermarking/"
+- date: "2026-12-04"
+  title: "GitHub-verified MCP servers（17の連携先を追加）"
+  org: "GitHub"
+  tags: [devtool]
+  summary: "GitHubが確かめたMCPサーバーで、Copilotにつなげるサービスを17増やしました。Azure DevOps、Semgrep、Trello、PlanetScale、Sanityなどで、一度つなげばCopilotのアプリ、CLI、VS Codeで使えます。全プランで試験提供です。"
+  note: "BusinessとEnterpriseでは、管理者がプレビュー機能の設定を有効にする必要があります。"
+  links:
+    - "https://x.com/github/status/2128591162822782983"
