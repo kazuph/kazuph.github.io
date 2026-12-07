@@ -5,8 +5,6 @@ date: 2026-09-03
 description: "Gemini 3.5 Flash、3.6 Flash、3.7 Flash、3.8 FlashとClaude Opus 5を、同じ12題材・TikZ・matplotlib・SVGの180画像で横並び比較します。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-gemini35-38-opus5-5way.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-gemini35-38-opus5-5way.png
-full_ai: true
-full_ai_model: gpt-5.6-sol
 ---
 
 ## はじめに

@@ -5,8 +5,6 @@ date: 2026-05-29
 description: "2026-05-22 の図解生成ベンチマークに Claude Opus 4.8 列を追加した更新版。10題材をTikZ・matplotlib・SVGの3形式で、3モデル横並びで比較します。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-3way.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-3way.png
-full_ai: true
-full_ai_model: claude-opus-4-8
 ---
 
 <div class="zenn-message">

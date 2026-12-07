@@ -5,8 +5,6 @@ date: 2026-07-01
 description: "図解生成ベンチマークの2026-07-01更新版。新登場の Claude Sonnet 5 を一番左の列に追加し、真ん中に Claude Opus 4.8、右に Gemini 3.5 Flash を並べた3列比較。Sonnet 5 の30個(10題材×3形式)は、1図につき1subagentずつ・model固定・Read/Writeのみという強制プロンプトで生成しています。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-sonnet5-3way.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-sonnet5-3way.png
-full_ai: true
-full_ai_model: claude-sonnet-5
 ---
 
 <div class="zenn-message">

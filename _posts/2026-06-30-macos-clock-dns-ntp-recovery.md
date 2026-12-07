@@ -3,7 +3,6 @@ layout: post
 title: "DNSが死んでいてもmacOSの時計をNTPで直す"
 date: 2026-06-30
 description: "DNS lookup failureでNTP同期できないmacOSを、IP直指定のsntpから復旧した実例メモ。"
-full_ai: true
 ---
 
 ## はじめに

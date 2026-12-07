@@ -5,8 +5,6 @@ date: 2026-09-24
 description: "Claude Opus 5.5とGPT-6-Astraを、ISUCON14のチューニング、姫路城の3Dジオラマ、画像の座標切り抜き、Xでバズるゲーム、STEM絵本、140字小説の6課題で比較し、人間の講評つきで判定します。"
 image: /images/posts/opus55-vs-astra/ogp.png
 social_image: /images/posts/opus55-vs-astra/ogp.png
-full_ai: true
-full_ai_model: claude-opus-5-5
 ---
 
 <style>

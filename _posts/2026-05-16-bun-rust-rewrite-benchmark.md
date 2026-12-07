@@ -3,7 +3,6 @@ layout: post
 title: "BunのRustリライト前後をビルドして、どこが速くなったのか？"
 date: 2026-05-16
 description: "BunのRustリライト直前と直後をローカルでビルドし、同じ条件で比較したベンチマーク記録です。"
-full_ai: true
 image: /images/posts/bun-rust-rewrite-benchmark/rust-vs-zig-bars.svg
 ---
 

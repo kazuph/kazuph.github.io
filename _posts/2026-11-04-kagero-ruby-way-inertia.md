@@ -3,8 +3,6 @@ layout: post
 title: "Kagero: Ruby WayでInertiaの体験を作る"
 date: 2026-11-04
 description: "Sinatraのrouteと、Phlexで書いたRubyのPageだけでSPA的な画面遷移を作るsinatra-kageroの仕組みを、1回のフォーム送信を追いながらコードで説明します。"
-full_ai: true
-full_ai_model: claude-opus-5-5
 image: /images/posts/kagero-ruby-way-inertia/kagero-todo-screenshot.png
 social_image: /images/posts/kagero-ruby-way-inertia/kagero-todo-screenshot.png
 ---

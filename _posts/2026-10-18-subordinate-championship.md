@@ -5,8 +5,6 @@ date: 2026-10-18
 description: "Claude Opus 5.5 が上司になり、Claude・GPT・Devin と OpenCode Go の13モデルに Cloudflare の4人対戦早押しクイズを作らせました。計画なしと計画ありの全25回を同じ6項目で採点し、OpenCode Go のモデルを単独で使う場合と、Claude や GPT の部下にする場合の選び方をまとめます。"
 image: /images/posts/subordinate-championship/ogp-screens.png
 social_image: /images/posts/subordinate-championship/ogp-screens.png
-full_ai: true
-full_ai_model: claude-opus-5-5
 ---
 
 <style>

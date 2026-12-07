@@ -4,21 +4,12 @@ title: 僕のYak Shavingは終わらない2
 description: 調査ノート、実装ログ、AI エージェントとの試行錯誤、発表資料をまとめるブログです。
 ---
 
-<input class="post-filter-input" type="radio" name="post-filter" id="post-filter-all" checked>
-<input class="post-filter-input" type="radio" name="post-filter" id="post-filter-human">
-<input class="post-filter-input" type="radio" name="post-filter" id="post-filter-full-ai">
-<nav class="post-filter" aria-label="記事フィルタ">
-  <label class="post-filter-tag" for="post-filter-all">All</label>
-  <label class="post-filter-tag" for="post-filter-human">Human</label>
-  <label class="post-filter-tag" for="post-filter-full-ai">Full AI</label>
-</nav>
-
 <section class="post-list" aria-label="最新記事">
   {% for post in site.posts %}
     {% if post.hidden %}
       {% continue %}
     {% endif %}
-    <article class="post-card" data-ai-kind="{% if post.full_ai %}full-ai{% else %}human{% endif %}">
+    <article class="post-card">
       {% assign card_image = post.image %}
       {% unless card_image %}
         {% if post.source != "zenn" %}
@@ -35,17 +26,11 @@ description: 調査ノート、実装ログ、AI エージェントとの試行�
       {% endunless %}
       {% assign card_image = card_image | default: site.og_image %}
       <a class="post-card-thumb" href="{{ post.url | relative_url }}" aria-label="{{ post.title }}を開く">
-        {% if post.full_ai %}
-          <span class="full-ai-ribbon full-ai-ribbon--thumb">Full AI</span>
-        {% endif %}
         <img src="{{ card_image }}" alt="" loading="lazy">
       </a>
       <div class="post-card-body">
         <p class="post-date">{{ post.date | date: "%Y-%m-%d" }}</p>
         <h3>
-          {% if post.full_ai %}
-            <span class="full-ai-ribbon">Full AI</span>
-          {% endif %}
           <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
           {% assign bookmark_url = post.hatena_bookmark_url | default: post.source_url %}
           {% unless bookmark_url %}

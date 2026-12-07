@@ -3,8 +3,6 @@ layout: post
 title: "仕様を1か所壊したら誰が気づくか：Alloy・TLA+・Quint・Dafny・Lean・Z3・Cedar・dspecで試す"
 date: 2026-11-04
 description: "同じ承認フローを7つの形式手法の道具で書き、「取消したのにアクセスを許す」へ1か所だけ壊して、どの道具がどう気づくかを終了コードまで比べます。dspecでは実装参照の切れを試します。"
-full_ai: true
-full_ai_model: claude-opus-5-5
 image: /images/posts/formal-methods-executable-specs/who-notices.png
 social_image: /images/posts/formal-methods-executable-specs/who-notices.png
 ---

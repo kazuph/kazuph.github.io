@@ -5,8 +5,6 @@ date: 2026-05-22
 description: "Gemini 3.5 FlashとGPT-5.4で、10題材をTikZ・matplotlib・SVGの3形式で描かせる新しい比較ベンチマークです。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp.png
-full_ai: true
-full_ai_model: gpt-5.4
 ---
 
 ## はじめに

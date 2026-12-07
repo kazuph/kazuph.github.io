@@ -5,8 +5,6 @@ date: 2026-06-10
 description: "図解生成ベンチマークの2026-06-10更新版。新登場の Claude Fable 5 を一番左の列に追加し、右列を GPT-5.5（codex exec で新規生成）に刷新。新題材2つを加えた12題材を、TikZ・matplotlib・SVGの3形式 × 3モデル = 108個で横並び比較します。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-fable5-3way.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-fable5-3way.png
-full_ai: true
-full_ai_model: claude-fable-5
 ---
 
 <div class="zenn-message">

@@ -5,8 +5,6 @@ date: 2026-09-03
 description: "Claude Fable 5、Fable 5.1、Opus 5を、同じ12題材とTikZ、matplotlib、SVGの108画像で横並び比較します。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-fable5-vs-fable51.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-fable5-vs-fable51.png
-full_ai: true
-full_ai_model: gpt-5.6-sol
 ---
 
 ## はじめに

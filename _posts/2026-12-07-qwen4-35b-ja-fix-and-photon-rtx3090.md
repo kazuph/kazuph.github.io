@@ -3,8 +3,6 @@ layout: post
 title: "Qwen4-35B-A3Bの中韓文字混入をGGUF直接パッチ(脳クチュ)でゼロにし、PHOTON蒸留検証とRTX 3090向けPHOTON-QSA v2で20K 124 tok/sまで高速化した"
 date: 2026-12-07
 description: "Qwen4-35B-A3B（UD-IQ4_XS）のoutput.weight直接パッチによる日本語修正、Colab A100での富士通PHOTON（arXiv:2512.20687）蒸留実験、そしてRTX 3090実機で20K Prefill 3.88秒・Decode 124.5 tok/sを出した学習不要PHOTON-QSA v2の実測まとめ。"
-full_ai: true
-full_ai_model: Gemini 4 Neon
 ---
 
 <style>

@@ -32,15 +32,6 @@ layout: default
         {% endif %}
       </figure>
     {% endif %}
-    {% if page.full_ai %}
-      <aside class="full-ai-notice" aria-label="Full AI article notice">
-        <span class="full-ai-notice__badge" aria-hidden="true">AI</span>
-        <div class="full-ai-notice__body">
-          <p class="full-ai-notice__title">この記事はすべて{{ page.full_ai_model | default: "gpt-5.5" }}が執筆しました</p>
-          <p class="full-ai-notice__text">ユーザーの意向を取り入れつつ、実環境で実際に検証した内容だけを掲載しています。</p>
-        </div>
-      </aside>
-    {% endif %}
     {{ content }}
   </div>
 </article>

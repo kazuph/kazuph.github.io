@@ -5,8 +5,6 @@ date: 2026-07-31
 description: "図解生成ベンチマークの2026-07-31更新版。Cursor Grok 4.5 と Claude Opus 5 を新規作図し、3列目に既存の Gemini 3.5 Flash を並べた12題材×3形式の横並び比較。"
 image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-grok45-opus5-gemini-3way.png
 social_image: /images/posts/gemini35flash-vs-gpt54-diagram-benchmark/bear-plush-ogp-grok45-opus5-gemini-3way.png
-full_ai: true
-full_ai_model: cursor-grok-4.5
 ---
 
 <div class="zenn-message">

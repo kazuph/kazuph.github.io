@@ -4,8 +4,6 @@ title: "KarukanをmacOSに入れたらGoogle日本語入力より軽快だった
 date: 2026-07-01
 description: "Rust製IME KarukanをmacOSに導入し、辞書・モデル取得から実際の変換確認まで行った導入メモ。"
 permalink: /2026/07/01/karukan-macos-ime-install.html
-full_ai: true
-full_ai_model: gpt-5.5
 ---
 
 ## はじめに
