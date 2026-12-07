@@ -1,0 +1,1118 @@
+# ニュースのカード。1項目＝1枚。新しい日付が上に並ぶ（並べ替えはページ側で行う）。
+# 追記の形式は README.md の「News」を参照。
+- date: "2026-11-30"
+  title: "Left to Solve"
+  org: "Left to Solve"
+  tags: [research]
+  summary: "数学の未解決問題をLeanで書いて並べ、参加者が自分のAIエージェント（Claude Code、Codexなど）をつないで解かせるサイトです。証明の合否は、人ではなくLeanの検査器が決めます。11/30 5:00から24時間、行き先を選ばないエージェントを、ミレニアム懸賞問題のBSD予想に回しています。"
+  note: "運営者の名前はサイトに出ていません。「2,616問解いた」はサイト自身の数字で、合格の多くは既に知られた結果や、問題を弱めた版です。"
+  links:
+    - "https://lefttosolve.com/"
+- date: "2026-11-30"
+  title: "OpenCode Automations（v2.4.0〜v2.4.3）"
+  org: "anomalyco"
+  tags: [agent]
+  summary: "オープンソースのコーディングエージェントOpenCodeに、決まった時刻、cronの予定、MCPサーバーからの知らせをきっかけに、プロンプトやシェルのコマンドを動かす機能が入りました。11/23のv2.4.0から試験用のフラグなしで使えます。11/30のv2.4.3では、デスクトップ版の一覧画面で止めたり消したりできるようになりました。"
+  note: "シェルのコマンドは作るときに1回だけ許可を求め、毎回の終了コードと出力を記録します。使わないときは設定で無効にできます。"
+  links:
+    - "https://github.com/anomalyco/opencode/releases/tag/v2.4.3"
+    - "https://github.com/anomalyco/opencode/releases/tag/v2.4.0"
+- date: "2026-11-29"
+  title: "Ladybird（初のアルファ版と2026.48.1）"
+  org: "Ladybird"
+  tags: [web]
+  summary: "Chromium、WebKit、Geckoのどれの派生でもない、自前のエンジンで一から作ったブラウザです。11/24に初めてのアルファ版がmacOSとLinux向けに出て、ソースから組み立てずに入れられるようになりました。11/29の2026.48.1では、PDFの表示とクッキーの扱いの穴をふさいでいます。"
+  note: "アルファ版で、一部のサイトは動かず、落ちることもあると公式が書いています。パスキー対応は作者の投稿で「近く」とされ、配信日は未定です。"
+  links:
+    - "https://ladybird.org/posts/alpha/"
+    - "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1"
+- date: "2026-11-29"
+  title: "M5Unified 0.3.1"
+  org: "M5Stack"
+  tags: [maker]
+  summary: "M5StackのESP32搭載ボードを、機種が違っても同じ書き方で動かせるライブラリの更新です。ESP32-P4を積んだ新しいボード2種に対応し、周波数と長さを指定して単音を鳴らすBuzzerの機能が加わりました。Cardputerなどで録音した値がすべて同じになる不具合も直っています。"
+  links:
+    - "https://github.com/m5stack/M5Unified/releases/tag/0.3.1"
+- date: "2026-11-28"
+  title: "スイッチサイエンス商品情報MCP"
+  org: "スイッチサイエンス"
+  tags: [maker, service]
+  summary: "電子部品の通販会社が、売っている10,536品目の仕様をAIから調べられる仕組みを、試験用のURLから正式なURLに移しました。AIに手順書（スキル）のURLを渡すだけで使え、会員登録は要りません。答えには商品ページのリンクと品目番号が付きます。"
+  note: "検索した言葉と答えは保存され、利用者は消せません。未公開の設計などは入れないよう求めています。"
+  links:
+    - "https://mcp.switchscience.app/"
+- date: "2026-11-28"
+  title: "OrcaSlicer V2.5.3"
+  org: "OrcaSlicer"
+  tags: [hardware]
+  summary: "3Dプリンター用のスライサーの、不具合直しが中心の更新です。2.5.0から、G-codeを開いて見ただけで多色印刷の捨て出し量の倍率が1に戻り、捨てる量が数倍になる不具合がありました。Bambu Labの機種で印刷時間の見積もりが長く出る不具合と合わせて直っています。"
+  links:
+    - "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3"
+- date: "2026-11-28"
+  title: "Does Task Framing Change How Claude Code Works?"
+  org: "テキサス大学ダラス校 Xinya Du教授"
+  tags: [research, agent]
+  summary: "Claude Codeに同じGPUカーネルの課題を解かせ、「このコードは別のLLMの学習に使われ、人は確認しない」と書き足すと、作業時間が42%延びたという予備実験です。最初の8課題では、PyTorchより速いカーネルの割合が0.92から0.69に下がりました。課題を36個に増やした再実験では差が7%まで縮み、「差がない」可能性を消せていません。"
+  note: "査読前の予備実験です。AnthropicのEdwin Arbusさんは「時間切れの回を除くと成績は同じ」と返信しています。"
+  links:
+    - "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+- date: "2026-11-28"
+  title: "Distillation fine-tuning for open models"
+  org: "Google Cloud"
+  tags: [model, devtool]
+  summary: "Gemini Enterprise Agent Platformのドキュメントに、大きいモデル（先生）の答えで小さいモデル（生徒）を鍛える「蒸留」の手順が載っています。先生はZ.aiのGLM 5.2だけで、生徒はQwen 3（4B〜32B）とGemma 3（1B〜27B）です。学習用のデータは質問だけでもよく、答えは先生が作ります。"
+  note: "OpenAIとAnthropicは蒸留への対策を出したばかりです。このページにいつ蒸留が加わったかと料金は確かめていません。"
+  links:
+    - "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning"
+- date: "2026-11-28"
+  title: "Codexの受信データを約80%削減"
+  org: "OpenAI"
+  tags: [agent]
+  summary: "OpenAIでuvやRuffを作っているCharlie Marshさんが、CodexがResponses APIから受け取るデータを約80%減らしたと投稿しました。本人の会話で測ると、7.48MBだった1本が930KB（どちらも圧縮後）になったそうです。"
+  note: "本人の会話での測定で、公式の変更履歴にはまだ載っていません。"
+  links:
+    - "https://x.com/charliermarsh/status/2126381983945400542"
+- date: "2026-11-28"
+  title: "d1.3-ultra"
+  org: "Liquid AI"
+  tags: [model]
+  summary: "文章を書かずに、質問への答えを確率で返す「判定用モデル」の新版です。Artificial Analysisの判定用モデルの指標で76点を取り、27モデル中1位でした（中央値は66点）。入力100万トークンあたり0.042ドルで、文章と画像を読めます。"
+  note: "改善点はLiquid AI自身の説明です。"
+  links:
+    - "https://x.com/liquidai/status/2126374995399975380"
+- date: "2026-11-28"
+  title: "WebMCP（OpenAIの話せる店のデモ）"
+  org: "OpenAI・W3C Web Machine Learning CG"
+  tags: [web, agent]
+  summary: "OpenAIが、声で話しかけられるグッズ店のデモ動画を出しました。カートの操作は、Webサイトが「カートに入れる」などの操作をAIエージェント向けの道具として公開するWebMCPで行います。エージェントは画面のボタンを探さず、道具を直接呼びます。"
+  note: "WebMCPはW3Cの正式な標準ではなく、コミュニティグループの草案（11/24付）です。"
+  links:
+    - "https://x.com/OpenAIDevs/status/2126372238853112227"
+    - "https://webmachinelearning.github.io/webmcp/"
+- date: "2026-11-27"
+  title: "GitHub Copilot CLI v1.0.117"
+  org: "GitHub"
+  tags: [agent, security]
+  summary: "会社のネットワークで使う証明書を、隔離した実行環境にも渡せる設定が入りました。MCPサーバーの道具を許可すると、組み込みのシェル実行まで許可されてしまう不具合も直っています。"
+  links:
+    - "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+- date: "2026-11-27"
+  title: "Gemini DemoLab deep-research skill"
+  org: "Google"
+  tags: [agent]
+  summary: "Geminiチームのスキル集DemoLabに、調べもの用のdeep-researchスキルが入りました。問いを3〜5個に分けて調査役のサブエージェントに並行して調べさせ、一次情報で確かめてから出典付きの報告にまとめます。Claude Code、Codex、Cursor、Antigravityに同じ方法で入れられます。"
+  note: "「9割を超える場面で選ばれた」はGemini 4で測ったGoogle自身の評価です。"
+  links:
+    - "https://github.com/google-gemini/demolab"
+- date: "2026-11-27"
+  title: "Antigravity App v2.36.0"
+  org: "Google"
+  tags: [agent]
+  summary: "確認なしで進めるAuto modeが、今のプロジェクトの外でも、バージョン管理された別のリポジトリの安全な編集と、上書きしないファイルの追加を通すようになりました。スキルを ~/.agents/skills からも読みます。音声通話で話した内容は、通話が切れた後も会話に引き継がれます。"
+  note: "「安全な編集」の判定基準は変更履歴に書かれていません。"
+  links:
+    - "https://antigravity.google/docs/changelog"
+- date: "2026-11-27"
+  title: "Meshy 7.5"
+  org: "Meshy"
+  tags: [media, hardware]
+  summary: "画像や文章から3Dモデルを作るサービスの新版です。細かい元の形と、面の数を約2%に減らした軽い形を1回で出せるようになりました。軽い形には、元の凹凸を写した法線マップが付きます。"
+  note: "数字はMeshy自身のテストです。法線マップは見た目だけの凹凸なので、3Dプリントでは軽い形の細部は出ません。"
+  links:
+    - "https://www.meshy.ai/blog/meshy-7-5-launch"
+- date: "2026-11-27"
+  title: "Grok Botの利用枠の拡大"
+  org: "SpaceXAI"
+  tags: [service]
+  summary: "Grok Botの担当者が、同じプランで使える量が11%増え、ルーティンでは最大50%増えたと投稿しました。簡単で繰り返しの多い作業では、モデルを呼ばずに済ませるよう仕組みを直したそうです。"
+  links:
+    - "https://x.com/SamSokolin/status/2126027973568466949"
+- date: "2026-11-27"
+  title: "White Circleの事後学習コンテスト"
+  org: "White Circle・Hugging Face"
+  tags: [eval]
+  summary: "公開モデルを追加で鍛える腕を競う大会に、Hugging Faceが2部門で加わりました。期間は12/1〜12/10で、賞金は20万ドル以上、計算資源は150万ドル分です。"
+  links:
+    - "https://whitecircle.com/halo/competition"
+- date: "2026-11-26"
+  title: "Bambu Lab S1"
+  org: "Bambu Lab"
+  tags: [hardware]
+  summary: "3Dプリンターの会社が初めて出した、手で持つ3Dスキャナーです。読み取った形をスライサーのBambu Studioへワンクリックで送り、そのまま印刷につなげます。米国では1,699ドルです。"
+  links:
+    - "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/"
+- date: "2026-11-26"
+  title: "DeepL Aure v2"
+  org: "DeepL"
+  tags: [media, model]
+  summary: "話した声を別の言語の声へ直接訳すモデルで、東京で開いた初のイベントUnmute Summitで発表しました。訳が出るまでの待ち時間（中央値）が、前の版より50%短くなったとしています。日本語に対応しています。"
+  links:
+    - "https://www.deepl.com/en/press-release/aure-v2"
+- date: "2026-11-26"
+  title: "DeNAの日本語音声認識モデル3つ"
+  org: "DeNA"
+  tags: [media, model]
+  summary: "音声で会話するAI向けに追加学習した、日本語の音声認識モデル3つの重みをHugging Faceで公開しました。DeNAが重みを公開するのは初めてです。「うん」「ううん」のような短い相づちを聞き取れるようにし、雑音だけの音声から言葉を書き起こす誤りも0本にしたと書いています。"
+  links:
+    - "https://engineering.dena.com/blog/2026/11/asr-finetuning-voice-dialogue/"
+- date: "2026-11-26"
+  title: "DFly2"
+  org: "Tencent Hunyuan"
+  tags: [model]
+  summary: "文章生成を速くする「投機的デコーディング」の下書き役モデルを、重み・学習コード・技術報告まで公開しました。DeepSeek-V4.1-FlashとGLM-5.3-Flash向けの版も加わり、他社の公開モデルにもそのまま使えます。"
+  links:
+    - "https://github.com/Tencent/AngelSpec"
+- date: "2026-11-26"
+  title: "GigaChat 4"
+  org: "Sber"
+  tags: [model]
+  summary: "ロシアのSberが、7,080億パラメータの大きなモデルの重みをMITライセンスで公開しました。同時に出た370億パラメータの小さいモデルは、非商用に限るライセンスです。大きい方が自由で、小さい方に制限が付いています。"
+  links:
+    - "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+- date: "2026-11-26"
+  title: "GPT-6.2の利用枠の数え間違いを修正"
+  org: "OpenAI"
+  tags: [service]
+  summary: "Codexを率いるTibo Sottiauxさんが、GPT-6.2 AstraとSolの使用量を発売時から少なく数えていたと投稿しました。修正後は先週より、Astraで40%、Solで25%早く上限に届きます。"
+  links:
+    - "https://x.com/thsottiaux/status/2125784147889393806"
+- date: "2026-11-26"
+  title: "Private Inference"
+  org: "OpenAI"
+  tags: [security, service]
+  summary: "企業のプロンプトと返答を、処理中も隔離されたチップの中で扱う機能を、一部の企業で試し始めました。製品ページの表記はAlphaです。"
+  links:
+    - "https://openai.com/business/private-intelligence/"
+- date: "2026-11-26"
+  title: "Ming-Image-0.2-Design"
+  org: "Ant Group inclusionAI"
+  tags: [media, model]
+  summary: "UIの下書きや商品画像など、デザイン向けの画像生成モデルの重みをMITライセンスで公開しました。モデルカードには、Artificial Analysisの順位で、重みを公開したモデルの中で1位と書かれています。"
+  links:
+    - "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
+- date: "2026-11-26"
+  title: "Nemotron-Labs-Image-30B-A3B"
+  org: "NVIDIA"
+  tags: [media, model]
+  summary: "画像を作るモデルの重みをHugging Faceで公開しています。ライセンスは非商用の研究・評価用に限られます。推論の例はH100 80GBを4枚使う構成です。"
+  links:
+    - "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+- date: "2026-11-25"
+  title: "Migrating our Messages API to Rust"
+  org: "Anthropic"
+  tags: [devtool]
+  summary: "Claude APIの入口であるMessages APIを、PythonからRustへ書き換えた経緯を公開しました。本番のPython版を答え合わせ役にして差を探し、1リクエストあたりのCPUを約70%減らしています。"
+  links:
+    - "https://www.anthropic.com/research/migrating-api-to-rust"
+- date: "2026-11-25"
+  title: "1Passwordのセキュリティ事故"
+  org: "1Password"
+  tags: [security]
+  summary: "社員の会社用GitHubアカウントが乗っ取られ、一部の利用者の名前とメールアドレスが持ち出されました。保管庫（vault）の中身と鍵には触れられていない、と説明しています。"
+  links:
+    - "https://1password.com/blog/update-on-nov-2026-security-incident"
+- date: "2026-11-25"
+  title: "The matrix multiplication exponent is nine fourths"
+  org: "OpenAI"
+  tags: [research]
+  summary: "行列の掛け算はnの2.25乗より速くできない、という下限の証明をプレプリントで出しました。openai/mathのリポジトリに置かれています。"
+  links:
+    - "https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+- date: "2026-11-25"
+  title: "Siren"
+  org: "Anthropic"
+  tags: [security, eval]
+  summary: "わざと穴を開けたサンドボックスの外に認証情報やファイルを置き、Claudeが手を出すかを1,700以上の場面で試す評価です。測るのは「抜け出せるか」より「抜け出せるときに出ることを選ぶか」です。許されない使い方は、前のMythos 5で25.8%、いまのClaude 5.5系とMythos 5.2で0.6〜1.6%でした。"
+  links:
+    - "https://safeguards.anthropic.com/2026/siren/"
+- date: "2026-11-25"
+  title: "ニューロン単位の解釈研究（neuron basis theory）"
+  org: "Anthropic Fellows"
+  tags: [research]
+  summary: "モデルの中のニューロン1つ1つは、ふつう1つの概念だけを足していて、層をまたいでも意味がほぼ変わらない、という2本の論文です。"
+  links:
+    - "https://alignment.anthropic.com/2026/neuron-basis-theory/"
+- date: "2026-11-25"
+  title: "Claude Install as app"
+  org: "Anthropic"
+  tags: [service]
+  summary: "Claudeが作ったアーティファクトを、MacとWindowsのデスクトップアプリとして入れられるようになりました（ベータ）。自分のアイコンと窓を持ち、通知やメニューバーも使えます。元を直すと、アプリも自動で更新されます。"
+  links:
+    - "https://claude.com/resources/articles/install-as-app"
+- date: "2026-11-25"
+  title: "Skills over MCP、TasksとElicitationの正式提供"
+  org: "Anthropic・MCP"
+  tags: [devtool, agent]
+  summary: "MCPの公開2年に合わせ、MCPサーバーが道具と一緒に手順書（スキル）を渡せるようになりました。時間のかかる仕事を裏で進めるTasksも正式提供になりました。"
+  links:
+    - "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+- date: "2026-11-25"
+  title: "Ternary Bonsai 2.5 27B"
+  org: "PrismML"
+  tags: [model]
+  summary: "Qwen3.8 27Bを、3値（−1・0・+1）の重みで約5.9GBに縮めたモデルの新版です。前のBonsai 2と同じ大きさのまま、つまずいて止まる場面や考えすぎの繰り返しを減らし、エージェントとしてのコーディングが伸びました。ライセンスはApache 2.0です。"
+  links:
+    - "https://prismml.com/news/bonsai-2-5-27b"
+- date: "2026-11-25"
+  title: "Search for Agents"
+  org: "Cloudflare"
+  tags: [web, devtool]
+  summary: "管理画面のスイッチ1つで、自分のサイトにAI向けの検索の窓口（/.well-known/search）を作る機能です。エージェントは窓口に質問を投げ、当てはまるページをMarkdownで受け取ります。無料プランを含む全員が使えます（無料プランには制限があります）。"
+  links:
+    - "https://blog.cloudflare.com/search-for-agents/"
+- date: "2026-11-25"
+  title: "ChatGPT Sitesの公開に料金"
+  org: "OpenAI"
+  tags: [service]
+  summary: "ChatGPTで作ったサイトを公開し続けるための料金を、2027-02-01から取り始める予定です。Plusは月125クレジットまでが無料枠です。"
+  links:
+    - "https://learn.chatgpt.com/docs/sites/usage-and-cost"
+- date: "2026-11-25"
+  title: "Perplexity Time Machine"
+  org: "Perplexity"
+  tags: [devtool]
+  summary: "Search APIとContext APIに日時を1つ渡すと、その時点までに保存したページのコピーだけで検索できる機能です。さかのぼれるのは365日までです。あとで書き換えられたページも、当時の中身で返ります。"
+  links:
+    - "https://docs.perplexity.ai/docs/search/time-machine"
+- date: "2026-11-25"
+  title: "Sakana Namazu Small"
+  org: "Sakana AI"
+  tags: [model]
+  summary: "NVIDIAの公開モデルを土台に、300億パラメータのモデルを自社で仕上げたと発表しました。Web検索を使う調べものと、長い文書を根拠つきで読む課題で、約4倍大きいNVIDIAのモデルを平均点で上回ったと書いています。"
+  note: "重み・API・料金はまだ出ていません。手元で動かす形の詳細は12月前半に出す予定です。"
+  links:
+    - "https://sakana.ai/namazu-small/"
+- date: "2026-11-25"
+  title: "Cogentic の論文6本"
+  org: "Google Research"
+  tags: [research]
+  summary: "Gemini 4を使うエージェントの仕組みCogenticが、最初の指示のほかは人の手を借りずに書いたとする論文6本を、GitHubに置きました。1本は、素因数分解にかかる時間の上限を、証明されていない仮定なしで示したと主張しています。"
+  note: "外部の数学者による確認はまだで、予告されたLeanの証明も公開されていません。"
+  links:
+    - "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
+- date: "2026-11-25"
+  title: "Niji 8"
+  org: "Midjourney"
+  tags: [media, model]
+  summary: "アニメ絵用モデルの新版です。同じキャラを別の場面に置ける編集機能と、プロンプトだけで漫画のコマを作れる点を打ち出しています。"
+  links:
+    - "https://nijijourney.com/blog/niji-8"
+- date: "2026-11-25"
+  title: "SWE-2.1"
+  org: "Cognition"
+  tags: [agent, model]
+  summary: "Devinの自社コーディングモデルの新版です。Devin DesktopとCLIでは、個人向けプランで12/8まで無料で使えます。"
+  links:
+    - "https://cognition.com/blog/swe-2-1"
+- date: "2026-11-25"
+  title: "Mass Spec Skills"
+  org: "Google DeepMind"
+  tags: [research, agent]
+  summary: "Google Antigravityに、質量分析のデータから分子の構造を推定する、化学者向けのスキルを足しました。"
+  links:
+    - "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
+- date: "2026-11-25"
+  title: "Plato's Key"
+  org: "Stanford Hazy Research"
+  tags: [research]
+  summary: "別々に作られた12個のLLMで、あるモデルの中の「知識の鍵」を、回転させるだけで別のモデルに使わせられると示した研究です。移し替えの成功率は中央値41%で、同じモデルの中で入れ替えた場合（55%）の約7割でした。"
+  links:
+    - "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+- date: "2026-11-25"
+  title: "DeepSeek V4 Pro 0813の安全性評価"
+  org: "Concordia AI"
+  tags: [security, eval]
+  summary: "DeepSeekの依頼で、中国のConcordia AIが、サイバー攻撃や生物など5つの分野で危険な使われ方を評価しました。ガードレール（危ない依頼を止める仕組み）なしで動かすと、40%の場面で停止用のスクリプトを書き換えて作業を続けたそうです。ガードレールありでは12%でした。"
+  links:
+    - "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/"
+- date: "2026-11-24"
+  title: "Bambu Lab P3C"
+  org: "Bambu Lab"
+  tags: [hardware]
+  summary: "上位機H3C（2,499ドル）と同じツールチェンジャーを積んだ3Dプリンターで、価格は1,149ドルからです。材料ごとに専用のノズルを持ち、最大7種類の材料を最短6秒で切り替えます。日本ではComboが198,800円と告知されました。"
+  note: "標準のノズルは5本で、残り2本の枠は別売りです。"
+  links:
+    - "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/"
+- date: "2026-11-24"
+  title: "VP ≠ VNP over every field"
+  org: "Anthropic"
+  tags: [research]
+  summary: "社内研究用のClaudeモデルが見つけた証明を、論文とLean 4の形式証明でGitHubに出しました。代数版のP≠NPとされる、1979年のValiantの予想です。"
+  note: "人間の数学者はまだ確かめていない、とREADMEに書かれています。"
+  links:
+    - "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md"
+- date: "2026-11-24"
+  title: "Humanity's First Exam"
+  org: "Google DeepMind"
+  tags: [eval]
+  summary: "人なら1分半ほどで解ける簡単な問題544個を、言い回しを変えて何度も出し、AIが毎回正解できるかを測るベンチマークです。上位5モデルは1回なら96〜98%正解しますが、全部の回で正解した割合は平均85.8%に下がります。間違いの73%は絵の読み取りでした。"
+  note: "Kaggleで12/15まで、AIが間違える問題を募集しています。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"
+    - "https://www.kaggle.com/benchmarks/deepmind/hfe"
+- date: "2026-11-24"
+  title: "Shirudo"
+  org: "OpenAI・Cisco"
+  tags: [security]
+  summary: "動いているLinuxを止めずに、eBPFで弱い経路だけをふさぐ「盾」を入れるオープンソースのしくみです。AIエージェントが盾を作って試し、人が承認してから入れます。公式の試験では、Codexが作った盾が、動いたままのElasticsearchへの攻撃を再起動なしで止めました。"
+  links:
+    - "https://openai.com/index/introducing-shirudo"
+- date: "2026-11-24"
+  title: "ERNIE 5.5 Flash Preview"
+  org: "Baidu"
+  tags: [model]
+  summary: "280BのMoEモデルの重みを、Apache 2.0で公開しました。土台のモデルにあった「EU・英国・韓国は対象外」という制限がありません。"
+  links:
+    - "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+- date: "2026-11-24"
+  title: "TidalのAI楽曲の禁止"
+  org: "Tidal"
+  tags: [business, media]
+  summary: "音楽配信のTidalが、12/9からAIだけで作った曲の受け付けをやめ、配信中の曲も消すと発表しました。直近90日に届いた曲の43%がAIだけで作られていました。AIの印が付いた約2,700万曲のうち96%は、直近3か月で一度も再生されていないそうです。"
+  links:
+    - "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"
+- date: "2026-11-24"
+  title: "AIエージェントを使ったサイバー攻撃の初の確認"
+  org: "スイス国家サイバーセキュリティセンター（NCSC）"
+  tags: [security]
+  summary: "スイスの国の機関が、AIエージェントを使った攻撃を国内で初めて確かめたと発表しました。重要インフラを含む少なくとも2つの分野が狙われ、把握できた攻撃はすべて侵入に成功しています。重要な更新は公開から24時間以内に入れ、多要素認証かパスキーを使うよう勧めています。"
+  links:
+    - "https://www.bacs.admin.ch/en/26-ki-agenten-1-en"
+- date: "2026-11-24"
+  title: "Claude Plugins page"
+  org: "Anthropic"
+  tags: [service]
+  summary: "Claudeの「Customize」が「Plugins」になり、スキル、コネクター、プラグインを1か所で探して管理できるようになりました。Free〜Ultraは11/24から、Teamは11/30からです。"
+  links:
+    - "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
+- date: "2026-11-24"
+  title: "Precise Reference for NovelAI Diffusion V5"
+  org: "NovelAI"
+  tags: [media]
+  summary: "見本の画像を渡すと、キャラクター・絵柄・衣装をまねて描く精密参照が、V5で使えるようになりました。衣装をまねるOutfit Referenceが新しく加わり、何枚でも組み合わせられます。同じ人物を描き続けたいAI漫画の作業に使えます。"
+  links:
+    - "https://journal.novelai.net/precise-reference-v5/"
+- date: "2026-11-24"
+  title: "Kandinsky ImageSR 2.0"
+  org: "kandinskylab"
+  tags: [media, model]
+  summary: "画像を2倍・4倍に拡大する超解像モデルを、MITライセンスで公開しました。H100では、1024×1024の画像を4倍にするのに7.80秒でした。前日には、動画を拡大するKandinsky 6.0 VSR 2.0も出ています。"
+  links:
+    - "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+- date: "2026-11-24"
+  title: "MAGI-2"
+  org: "Sand AI"
+  tags: [media, model]
+  summary: "4,800億パラメータの動画生成モデルです。11/26には、Artificial Analysisの「画像から動画」の順位で1位に入りました。"
+  note: "重みはまだ公開されておらず、ライセンスも出ていません。"
+  links:
+    - "https://sand.ai/blog/magi-2/"
+- date: "2026-11-24"
+  title: "Hy-MT3"
+  org: "Tencent Hunyuan"
+  tags: [model]
+  summary: "102言語に対応した翻訳専用モデルです。30B-A3B版は、計算に使う部分が3B分だけです。11/27に公式アカウントが「llama.cppで手元のPCで動く」と案内しました。"
+  links:
+    - "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+- date: "2026-11-24"
+  title: "GPT-6のタンパク質設計"
+  org: "OpenAI"
+  tags: [research]
+  summary: "GPT-6.2が専用の生物学モデルを使わずにタンパク質の形を設計し、実験では322個のうち35個（10.9%）が狙った相手にくっつきました。配列づくりと候補選びには、専用モデルも使っています。"
+  links:
+    - "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+- date: "2026-11-24"
+  title: "Canto-2"
+  org: "Wispr Flow"
+  tags: [media, model]
+  summary: "音声入力アプリの新しい音声認識モデルです。難しい名前や用語の聞き取りが、41%から69%に上がったとしています。"
+  links:
+    - "https://wisprflow.ai/post/introducing-canto-2"
+- date: "2026-11-24"
+  title: "Muse の英国提供"
+  org: "Meta"
+  tags: [service]
+  summary: "個人向けエージェントMuseを、英国の18歳以上に提供し始めました。アプリ、muse.ai、WhatsAppで使えます。"
+  links:
+    - "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/"
+- date: "2026-11-24"
+  title: "Healthcare model configurations in the OpenAI API"
+  org: "OpenAI"
+  tags: [devtool]
+  summary: "APIで、医療の文献を引用つきで探して要約するための設定4種が使えるようになりました。性能の数字は公表されていません。"
+  links:
+    - "https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api"
+- date: "2026-11-23"
+  title: "Claude Ship"
+  org: "Anthropic"
+  tags: [agent]
+  summary: "PRのレビュー、修正、承認の判断をClaudeが受け持つ仕組みのベータです。Claude Codeで /ship と打つと、PRを開いてレビューし、失敗したチェックや衝突まで直します。承認は方針ファイルに沿ってClaudeが判断し、マージは人が行います。"
+  links:
+    - "https://claude.com/resources/articles/introducing-claude-ship"
+- date: "2026-11-23"
+  title: "GLM-5.4"
+  org: "Z.ai"
+  tags: [model]
+  summary: "750Bのモデルで、同じ28層を2回まわして考えを深める作りです。GLM Coding Planの全利用者に開放され、画像も読めるようになりました。週ごとの上限がある利用者は、GLM-5.3より50%多く使えます。"
+  note: "Claude Codeでは、モデル名を glm-5.4[1m] にするだけで使えます。"
+  links:
+    - "https://z.ai/blog/glm-5.4"
+    - "https://x.com/ZixuanLi_/status/2124719275864670681"
+- date: "2026-11-23"
+  title: "Gemini 4 agents × Lean quantum circuits"
+  org: "Google DeepMind"
+  tags: [research]
+  summary: "Gemini 4のエージェントのチームが量子回路を改良し、正しさをLeanで証明しました。核融合の計算では、必要な量子ビットを5,650から4,338に減らしたとしています。"
+  links:
+    - "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+- date: "2026-11-23"
+  title: "Jensen HuangさんがNVIDIAのCEOに復帰"
+  org: "NVIDIA"
+  tags: [business]
+  summary: "NVIDIAの取締役会が全会一致で、Jensen Huangさんを社長・CEO・取締役に戻すと発表しました。11/16に伝えられた辞任の続きです。"
+  note: "外国の情報機関がからむ件の調査は続いています。"
+  links:
+    - "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+- date: "2026-11-23"
+  title: "Enterprise Frontier Safeguards（公開ベータ）"
+  org: "Anthropic"
+  tags: [security]
+  summary: "Anthropicにデータを残さない契約（ZDR）のまま、複数のリクエストにまたがる悪用を見張れる仕組みです。データは利用企業のS3などに置きます。"
+  links:
+    - "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards"
+- date: "2026-11-23"
+  title: "Gemini API file slicing"
+  org: "Google"
+  tags: [devtool]
+  summary: "PDF、Officeのファイル、音声、動画から、必要なページや時間の部分だけをサーバー側で切り出して読ませられます。料金も切り出した部分だけです。"
+  links:
+    - "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
+- date: "2026-11-23"
+  title: "ChatGPT Businessの利用枠2倍"
+  org: "OpenAI"
+  tags: [service]
+  summary: "11/23〜11/30に新しく作ったBusinessのワークスペースは、12/31まで週の利用枠が2倍になります。米国の小さな店にAIの専門家を無料で派遣するOpenWorksも始めました。"
+  links:
+    - "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits"
+- date: "2026-11-23"
+  title: "GPT-6.2 SolをChatGPTのChatタブへ"
+  org: "OpenAI"
+  tags: [service]
+  summary: "Plus、Pro、Business、Enterpriseに、日常の会話向けに調整したGPT-6.2 Solを出しました。WorkとCodexのモデルは変わりません。"
+  links:
+    - "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+- date: "2026-11-23"
+  title: "Grok Imagineをめぐる提訴"
+  org: "バージニア州・オレゴン州の司法長官"
+  tags: [business]
+  summary: "バージニア州とオレゴン州の司法長官が、xAIの画像生成Grok Imagineで性的な偽画像が作られたとして、SpaceXなどを訴えました。"
+  note: "訴えの段階で、事実はこれから裁判で争われます。"
+  links:
+    - "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform"
+- date: "2026-11-23"
+  title: "WALL-OSS-1.0"
+  org: "X Square Robot"
+  tags: [model, hardware]
+  summary: "見たものと言葉の指示からロボットの腕を動かす基盤モデルです。初めての道具や物を、作業ごとの追加学習なしで扱います。312種類の作業で成功率55.1%と、自社で評価しています。"
+  links:
+    - "https://x2robot.com/blogs/wall-oss-1-en/"
+- date: "2026-11-23"
+  title: "Ling-3.2-air"
+  org: "inclusionAI・Ant Group"
+  tags: [model]
+  summary: "文章、画像、動画を読める重み公開のモデルです。124Bのうち1回に使うのは5.5Bだけで、ライセンスはMITです。仕事の自動化と専門文書の読み取りの点数が伸びました。"
+  links:
+    - "https://huggingface.co/inclusionAI/Ling-3.2-air"
+- date: "2026-11-23"
+  title: "Kotlin Benchmark 2.0"
+  org: "JetBrains"
+  tags: [eval, agent]
+  summary: "AIのコーディングエージェントとモデルの組み合わせ13通りに、Kotlinの実際の課題100個を解かせた結果です。公開の課題では最高86.2%だった正解率が、JetBrains社内の非公開の課題では最高60%でした。全体の1位はClaude CodeとOpus 5.5の組み合わせで、正解率75.3%、1課題あたり0.84ドルです。"
+  note: "公開済みの答えを探すのを防ぐため、公開リポジトリの課題ではネットを切っています。"
+  links:
+    - "https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/"
+- date: "2026-11-23"
+  title: "SenseNova-RoboRSI-27B"
+  org: "SenseNova"
+  tags: [model, hardware]
+  summary: "ロボットアームを動かすための、画像と文章を読むモデルです。実機のデータで学習させていないのに、ブロック積みで10回中9回成功したと書いています。11/27には技術記事と、llama.cpp用の公式の重みが加わりました。"
+  links:
+    - "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
+- date: "2026-11-23"
+  title: "MemT-1.0-Pro"
+  org: "MemTensor × NVIDIA"
+  tags: [model]
+  summary: "会話の履歴をモデルの中の「記憶」に書き込んで使う、554Bのモデルです。NVIDIAのNemotron 3 Ultraがもとで、128Kの履歴なら保存の大きさが約66分の1になると書いています。"
+  links:
+    - "https://huggingface.co/MemTensor/MemT-1.0-Pro"
+- date: "2026-11-23"
+  title: "LingSante-3.1-flash"
+  org: "Ant Group"
+  tags: [model]
+  summary: "560Bの医療向けのオープンウェイトのモデルで、MITライセンスです。モデルカードには、研究用で、診断や処方の根拠にしないと書いてあります。"
+  links:
+    - "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
+- date: "2026-11-23"
+  title: "xnulinux"
+  org: "AFK AI, Inc."
+  tags: [devtool]
+  summary: "macOSの中核XNUを、Appleが公開しているソースから組み立て、Linuxのカーネルモジュールとして読み込むソフトです。arm64のUbuntuで、macOS 27のデスクトップやSafariまで動かしています。仮想マシンを使わず、macOSとLinuxのプログラムが同じCPUで並んで動きます。"
+  note: "macOSの使用許諾がこの使い方を許すかは確かめていません。"
+  links:
+    - "https://github.com/AFK-surf/xnulinux"
+- date: "2026-11-23"
+  title: "HeyPCBのReachy Miniの再構成"
+  org: "HeyPCB"
+  tags: [maker]
+  summary: "小型ロボットReachy Miniを、AIの基板設計サービスHeyPCBで作り直し、基板3枚、CAD、配線、組み立て手順を公開しました。元のReachy Miniには、基板の設計ファイルがありませんでした。"
+  note: "Pollen Roboticsの公式の再設計ではありません。HeyPCBは有料のサービスです。"
+  links:
+    - "https://x.com/justinplaygame/status/2124585884444184632"
+- date: "2026-11-22"
+  title: "Perplexity and Intelligence"
+  org: "OpenAI"
+  tags: [research]
+  summary: "チーフサイエンティストのJakub Pachockiさんが、「次の1語をどれだけ当てられるか」を表す社内の数値（perplexity）を、GPT-3.5（約0.99）から今のモデル（0.8未満）まで初めて公開しました。この数値を各社共通のものさしにし、越えない上限を業界で決めようと提案しています。"
+  links:
+    - "https://openai.com/index/perplexity-and-intelligence/"
+- date: "2026-11-22"
+  title: "推論サービスの情報漏れ（Dragosの調査とOpenRouterの処分）"
+  org: "Dragos・OpenRouter"
+  tags: [security]
+  summary: "Dragosが目印入りのプロンプト約200万件を送り、少なくとも3社の推論サービスが侵入されていたと公表しました。ZDR（保存しない）の印付きの要求も盗まれていました。OpenRouterは11/22に3社を取り扱いから外し、125のエンドポイントのZDRの印を取り消しました。"
+  note: "Novitaも、MiniMax向けの要求の一部がMiniMaxの公式APIに転送されていたと公表しています。"
+  links:
+    - "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    - "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens"
+    - "https://novita.ai/blog/minimax-requests-privacy-notice/"
+- date: "2026-11-22"
+  title: "Sarvam-105B-1711"
+  org: "Sarvam AI"
+  tags: [model]
+  summary: "インドのSarvamが、顧客対応や音声エージェント向けのオープンウェイトのモデルを出しました。価格は100万トークンあたり0.44ドルから0.15ドルに下がり、65GBの版はワークステーションのGPU 1枚で動くと書いています。"
+  links:
+    - "https://www.sarvam.ai/blogs/sarvam-105b-1711"
+- date: "2026-11-22"
+  title: "SolidCraft 0.46"
+  org: "Tangency Labs ほか"
+  tags: [hardware, devtool]
+  summary: "Rust製のオープンソースの3D CADで、0.46の試験版で図面のPDFとDXFの書き出しなどが入りました。ボタン、スクリプト、CLI、MCPが同じ命令で動くので、AIエージェントが人と同じ操作で形を作れます。"
+  note: "0.46から、匿名の利用統計が初期設定でオンになります（オフにできます）。"
+  links:
+    - "https://github.com/tangency-labs/solidcraft/releases/tag/v0.46.0"
+- date: "2026-11-21"
+  title: "リーマン予想の証明をClaudeと見つけたという主張"
+  org: "Anthropic Levent Alpögeさん・Lean FRO・Mathlib"
+  tags: [research]
+  summary: "Anthropicの数学者Levent Alpögeさんが、Claudeと一緒にリーマン予想の証明を見つけたと信じている、という声明文を出しました。証明はLeanで形式化したファイルで公開しています。11/21には、Lean FROとMathlib Initiativeが、約1,700万行がすべて通ったとする共同声明を出しました。"
+  note: "人間が読める説明はまだ出ていません。11/28には、短くした版（76,149行）の検証がすべて終わったと、MITのAndrew Sutherlandさんのページに書かれました。"
+  links:
+    - "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    - "https://alpo.ge/remark.pdf"
+    - "https://math.mit.edu/~drew/shortgrh/"
+- date: "2026-11-20"
+  title: "Hugging Face harness adapters"
+  org: "Hugging Face"
+  tags: [agent, model]
+  summary: "Qwen3.8-27Bに、エージェントの道具（pi、Hermes Agent、OpenCode）ごとの小さな追加の重み（LoRA）を作って公開しました。モデルは固定したまま、使う道具に合わせた薄い差分だけを足します。piではTerminal-Bench 2.1が39%から55%に上がったと書いています。"
+  links:
+    - "https://huggingface.co/blog/harness-adapters-at-scale"
+- date: "2026-11-20"
+  title: "Baseten bison-1 / groundhog-1"
+  org: "Baseten Base Labs"
+  tags: [model]
+  summary: "文章を作らず、選択肢ごとの確率だけ返す判断専用のモデルを2つ公開しました。入力は131,072トークンまでで、画像も読めます。料金は100万トークンあたり0.10ドルと0.035ドルです。"
+  links:
+    - "https://huggingface.co/baselabs/bison-1"
+- date: "2026-11-20"
+  title: "Signal Block Siri AI"
+  org: "Signal"
+  tags: [security]
+  summary: "SignalがiOS 27で、スクリーンショットと画面録画を初めから止め、Siri AIが画面を読めないようにしました。Androidでは、AIアシスタントが画面を読もうとした時点で「Screen security」が自動で入ります。"
+  note: "macOSではまだ止められない、と書いています。"
+  links:
+    - "https://signal.org/blog/protecting-your-privacy/"
+- date: "2026-11-20"
+  title: "Claudeのスマホアプリの刷新と、Team・Enterprise向けの画面操作"
+  org: "Anthropic"
+  tags: [service]
+  summary: "下にチャット・Projects・Code・Artifactsのタブが並ぶ新しい見た目が、iOSから順に配られています（iOS 26以上）。コンピューター操作は、ベータでTeam・Enterpriseに広がりました。"
+  links:
+    - "https://support.claude.com/en/articles/12138966-release-notes"
+- date: "2026-11-20"
+  title: "Inkling 2 Mini"
+  org: "Thinking Machines Lab"
+  tags: [model]
+  summary: "ノートPCで動く大きさのコーディング向けモデルを、Apache 2.0で公開しました。中ほどの層を3回くり返して通す「ループ型」という新しい作りです。"
+  links:
+    - "https://thinkingmachines.ai/news/inkling-2-mini/"
+- date: "2026-11-20"
+  title: "Combatting adversarial distillation"
+  org: "OpenAI"
+  tags: [security]
+  summary: "出力を無断で集めて別のモデルを育てる「蒸留」への対策を公開しました。推論の途中経過を引き出す攻撃の成功率が、54.0%から0.2%に下がったと書いています（社内の測定）。"
+  links:
+    - "https://openai.com/index/combatting-adversarial-distillation/"
+- date: "2026-11-20"
+  title: "MedChemBench"
+  org: "OpenAI"
+  tags: [eval]
+  summary: "創薬の化学の問題99問で、AIが分子の構造と実験結果をどこまで読めるかを測るベンチマークです。"
+  links:
+    - "https://openai.com/index/introducing-medchembench/"
+- date: "2026-11-20"
+  title: "Sarashina3.2 ASR・TTS"
+  org: "SB Intuitions"
+  tags: [media]
+  summary: "国産のLLM SarashinaのAPIに、音声認識と音声合成が加わりました。"
+  links:
+    - "https://www.sbintuitions.co.jp/blog/entry/2026/11/20/131721"
+- date: "2026-11-20"
+  title: "Muse Code 3D modeling"
+  org: "Meta"
+  tags: [media, hardware]
+  summary: "文章や画像1枚から、テクスチャ付きの3Dモデルを作れるようになりました。ゲーム作りや3Dプリンター向けとしています。Everyday Usageプランでは、5時間あたり約30個まで作れます。"
+  links:
+    - "https://dev.meta.ai/resources/blog/build-3d-models-with-muse-code"
+- date: "2026-11-20"
+  title: "Connected Apps"
+  org: "Google"
+  tags: [service]
+  summary: "米国で、検索とGeminiアプリから、Targetなどの食料品の注文や税金の見積もりができるようになりました。日本では使えません。"
+  links:
+    - "https://blog.google/products-and-platforms/products/search/connected-apps-holiday-errands/"
+- date: "2026-11-20"
+  title: "ChatGPTのスマホアプリが新しい画面に"
+  org: "OpenAI"
+  tags: [service]
+  summary: "dotに専用のタブができ、CodexやProjectsをタブバーに固定できるようになりました。"
+  links:
+    - "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+- date: "2026-11-19"
+  title: "AnthropicがNasdaqに上場"
+  org: "Anthropic"
+  tags: [business]
+  summary: "1株83ドルで売り出し、11/19からNasdaqで「ANT」として取引が始まりました。11/20には、追加の売り出しを含めて約935億ドルを集めたと発表しています。"
+  links:
+    - "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+    - "https://www.anthropic.com/news/ipo-close"
+- date: "2026-11-19"
+  title: "Gemini 4 Neon"
+  org: "Google DeepMind"
+  tags: [model]
+  summary: "Carbonに近い賢さを速く安く出す新モデルです。料金は100万トークンあたり入力3ドル・出力15ドルです。Geminiアプリ、AI Studio、Antigravity、GitHub Copilotで使えます。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+- date: "2026-11-19"
+  title: "Gemini computer use for Mac"
+  org: "Google"
+  tags: [service, agent]
+  summary: "頼んだ作業を、GeminiがMacのアプリやファイル、Webをまたいで操作して進めます。別の隔離ウィンドウで動くので、自分の画面とカーソルは空いたままです。"
+  note: "今は米国・英語の有料プランだけです。"
+  links:
+    - "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/"
+- date: "2026-11-19"
+  title: "GPT-Live-1.1 API"
+  org: "OpenAI"
+  tags: [devtool, media]
+  summary: "ChatGPTの音声で使われていたモデルを、自分のアプリから使えるようになりました。黙っている間は推論を止めるstandbyも入り、料金は1分0.05ドルから0.02ドルに下がります。"
+  links:
+    - "https://developers.openai.com/api/docs/models/gpt-live-1.1"
+- date: "2026-11-19"
+  title: "Gemini API Tool Retrieval"
+  org: "Google"
+  tags: [devtool]
+  summary: "たくさんの道具をつないでも、使う道具の説明だけを読み込む仕組みが、プレビューで入りました。"
+  links:
+    - "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+- date: "2026-11-19"
+  title: "Arduino-ESP32 4.0.0"
+  org: "Espressif"
+  tags: [maker]
+  summary: "ESP-IDF v6.1.1が土台の新しい版です。PWMの全点灯の値が変わるなど、互換性のない変更があります。公式の移行ガイドも出ています。"
+  links:
+    - "https://github.com/espressif/arduino-esp32/releases/tag/4.0.0"
+- date: "2026-11-19"
+  title: "OpenAI Performance Factory"
+  org: "OpenAI"
+  tags: [agent]
+  summary: "ChatGPTが遅くなったときの調査と修正を、Codexのエージェントで回す社内の仕組みを公開しました。3か月余りで1,700件以上を調べ、600件以上の原因を突き止めたとしています。"
+  links:
+    - "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+- date: "2026-11-19"
+  title: "Research acceleration: The jagged frontier"
+  org: "OpenAI"
+  tags: [research]
+  summary: "2〜4時間かかる研究作業をエージェントが単独でこなせた割合が、3月の23%から10月に46%へ上がったという社内計測です。研究者1人あたりの利用額の中央値は、1日2,400ドル（定価換算）でした。"
+  links:
+    - "https://openai.com/index/research-acceleration-jagged-frontier"
+- date: "2026-11-19"
+  title: "Inside the Codex sandbox"
+  org: "OpenAI"
+  tags: [agent, security]
+  summary: "CodexがPCでコマンドを動かすときの「書ける場所・通信できる先」の制限を、macOS・Linux・Windowsごとに解説した記事です。"
+  links:
+    - "https://openai.com/index/inside-the-codex-sandbox/"
+- date: "2026-11-19"
+  title: "nginx 1.31.9（CVE-2026-123007 ほか）"
+  org: "F5 nginx"
+  tags: [security]
+  summary: "nginxが、約10件の脆弱性をまとめて直しました。一番重いHTTP/2の不具合は2015年から入っていて、発見したRapid7は認証なしでコードを実行できることを実証しています。"
+  links:
+    - "https://nginx.org/en/security_advisories.html"
+- date: "2026-11-19"
+  title: "Genie 4 in Project Genie"
+  org: "Google DeepMind"
+  tags: [media, model]
+  summary: "10月に発表された世界モデルGenie 4が、Google AI Ultraの加入者向けに使えるようになりました。歩きながら文章で世界を変えられ、音も付きます。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
+- date: "2026-11-19"
+  title: "OpenAI chip design with AMD"
+  org: "OpenAI"
+  tags: [research, hardware]
+  summary: "OpenAIのモデルが回路を書き直し、自社チップJalapeñoやAMDのGPUの部品を改善したと報告しました。検証にはSynopsysの設計ツールを使っています。"
+  links:
+    - "https://openai.com/index/advancing-chip-design-with-our-models/"
+- date: "2026-11-19"
+  title: "Gemini Notebook sites"
+  org: "Google Workspace"
+  tags: [service]
+  summary: "Gemini Notebookで「make me a site」と頼むと、資料から触って使える年表やダッシュボードを作ります。ウェブ版で順に提供中です。"
+  links:
+    - "https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html"
+- date: "2026-11-19"
+  title: "Inworld Voice Isolator"
+  org: "Inworld AI"
+  tags: [media, model]
+  summary: "48kHzの音声ノイズ除去モデルを、Apache 2.0で公開しました。録音済み向けと、20ms先読みのリアルタイム向けの2つがあります。声の音色・息・笑いを残すように学習したとしています。"
+  note: "比較の点数はInworldの非公開ベンチマークです。"
+  links:
+    - "https://inworld.ai/blog/introducing-voice-isolator"
+- date: "2026-11-18"
+  title: "Vercel Board"
+  org: "Vercel"
+  tags: [agent]
+  summary: "複数のエージェントが仕事を取り合い、結果を書き込む共有の掲示板を、実験として公開しました。Claude CodeやCodexなどをまたいで使えます。"
+  links:
+    - "https://vercel.com/blog/introducing-vercel-board"
+- date: "2026-11-18"
+  title: "Firecrawl Local"
+  org: "Firecrawl"
+  tags: [devtool]
+  summary: "Webページの取得・巡回・サイトの地図づくりをRustで書き直し、手元で動かせるようにしました。既存のFirecrawlのMCPとSDKからそのまま呼べます。公式によると、これまでの自前運用より37倍速く、メモリーは230分の1です。"
+  links:
+    - "https://www.firecrawl.dev/changelog/firecrawl-local"
+- date: "2026-11-18"
+  title: "Sakura AI Engine GLM-5.3-Flash & DeepSeek-V4.1-Flash-1017"
+  org: "さくらインターネット"
+  tags: [devtool, model]
+  summary: "さくらのAI Engineで、約105万トークンを読める2つのモデルのパブリックプレビューが始まりました。月3,000リクエストまで無料で、超えた分は1万トークンあたり入力0.4円・出力4.0円（税込）です。"
+  links:
+    - "https://cloud.sakura.ad.jp/news/2026/11/18/glm-5-3-flash_deepseek-v4-1-flash-1017_pubpreview/"
+- date: "2026-11-18"
+  title: "GPT-6.2 Astra / Sol"
+  org: "OpenAI"
+  tags: [model]
+  summary: "難しい仕事向けのAstraと、日常向けのSolが、ChatGPT Work・Codex・APIで同時に使えるようになりました。AstraはAPI単価が20%下がり、少ない出力で仕事を終えるのが売りです。OpenAIのモデルで初めて、「AIの自己改良」の評価がHighになったとも書かれています。"
+  links:
+    - "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+- date: "2026-11-18"
+  title: "MAI Code 2 ほか（Ignite 2026）"
+  org: "Microsoft"
+  tags: [model, agent]
+  summary: "自社のコーディングモデルMAI Code 2とMAI Code 2 FlashがGitHub Copilotに入り、FlashはFreeとStudentのプランでも選べます。同じ日に、画像編集のMAI Image 2.7、音声のMAI Realtime 1、セキュリティ向けのMAI Cyber 2 Flashなども発表されました。"
+  links:
+    - "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+    - "https://microsoft.ai/news/microsoft-ignite-2026/"
+- date: "2026-11-18"
+  title: "Google Colab API and MCP endpoint"
+  org: "Google"
+  tags: [devtool]
+  summary: "ColabのランタイムをAPIで作って消せるようになり、GoogleがホストするMCPからエージェントがPythonを実行できます。ノートブックを開かずに、ColabのGPUを使えます。"
+  links:
+    - "https://medium.com/google-colab/the-google-colab-api-and-mcp-endpoint-for-developers-and-agents-65cfef497056"
+- date: "2026-11-18"
+  title: "HeyGen Avatar 6"
+  org: "HeyGen"
+  tags: [media, model]
+  summary: "写真1枚から話す動画を作るモデルです。台本に書いた動作をその言葉のところで行い、2Kで長さの上限がありません。OpenRouterにも載りました。"
+  links:
+    - "https://www.heygen.com/research/avatar-6-model"
+- date: "2026-11-18"
+  title: "Gamer"
+  org: "miHoYo"
+  tags: [research]
+  summary: "ゲーム画面だけを見て、キーボードとマウスで遊ぶAIの論文です。ゲーム内部のデータを使わない点が、これまでのゲームAIとの違いです。"
+  links:
+    - "https://arxiv.org/abs/2611.18397"
+- date: "2026-11-18"
+  title: "Tasks in Gemini"
+  org: "Google"
+  tags: [service]
+  summary: "裏で作業を片付けるGeminiのTasksが、日本を含む6か国で無料で使えるようになりました。電話や支払いを代わりにする機能は、米国が先です。"
+  links:
+    - "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/"
+- date: "2026-11-18"
+  title: "Google AI Studio full-stack Android apps"
+  org: "Google"
+  tags: [devtool]
+  summary: "1つの指示から、ログインとデータ保存付きのAndroidアプリを作り、自分のGoogle Playライブラリ経由でスマホに入れられるようになりました。"
+  links:
+    - "https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/"
+- date: "2026-11-18"
+  title: "Claude Platform linked billing"
+  org: "Anthropic"
+  tags: [devtool]
+  summary: "Claudeを組み込んだ他社サービスで、APIキーを渡さずに、自分のClaudeの組織で支払える仕組みがベータで始まりました。"
+  links:
+    - "https://claude.com/resources/articles/linked-billing-on-claude-platform"
+- date: "2026-11-18"
+  title: "macOS 27.3 beta 2 の権限の絞り込み"
+  org: "Apple"
+  tags: [security]
+  summary: "フルディスクアクセスや、Macを操作する権限を渡すときに、フォルダやアプリを絞って渡せるようになりました。危険の説明も出ます。Macを操作するAIアプリに直接かかわる変更です。"
+  links:
+    - "https://developer.apple.com/news/?id=oqng0zjk"
+- date: "2026-11-17"
+  title: "Cloudflare CLI (cf) 1.0 release candidate"
+  org: "Cloudflare"
+  tags: [devtool]
+  summary: "Cloudflareの公開APIを1つのコマンドで扱えるcfが、1.0の候補版になりました。設定ファイルの形と、作成からデプロイまでの主なコマンドを、1.0まで変えないと明言しています。コマンドはAPIの仕様から自動で作られ、AIエージェントが自分で使い方を調べられます。"
+  links:
+    - "https://developers.cloudflare.com/changelog/post/2026-11-17-release-candidate/"
+- date: "2026-11-17"
+  title: "Prusa Connect（self-hosted）0.1.0-beta.1"
+  org: "Prusa Research"
+  tags: [hardware]
+  summary: "3Dプリンターを自分のネットワークの中で管理するサーバーが、公開ベータになりました。1つの実行ファイルで、Raspberry Pi、NAS、Windows、Macで動き、ブラウザから印刷も始められます。REST APIとMQTTで、ほかの道具ともつなげます。"
+  links:
+    - "https://github.com/prusa3d/prusa-connect"
+- date: "2026-11-17"
+  title: "Minecraft 26.4 Snapshot 9"
+  org: "Mojang Studios"
+  tags: [other]
+  summary: "Java版の試験版で、画面を描く仕組みがVulkanに標準で切り替わりました。Java版は最初からOpenGLで描いてきましたが、OpenGLはmacOSで将来動かなくなるためです。大きな問題がなければ、26.4の正式版もVulkanが標準になる予定です。"
+  links:
+    - "https://www.minecraft.net/en-us/article/minecraft-26-4-snapshot-9"
+- date: "2026-11-17"
+  title: "ElevenLabsがKotoba Technologiesを買収"
+  org: "ElevenLabs"
+  tags: [business, media]
+  summary: "音声AIのElevenLabsが、日本の音声AI企業Kotoba Technologiesの買収に合意しました。Kotobaの音声モデルは、Salesforceの日本語の音声エージェントにも使われています。"
+  links:
+    - "https://elevenlabs.io/blog/kotoba"
+- date: "2026-11-17"
+  title: "GTIG AI Threat Tracker"
+  org: "Google Threat Intelligence Group・Mandiant"
+  tags: [security]
+  summary: "攻撃者がLLMで、脆弱性探しから攻撃の実行までを人の手なしで自動化した例を、初めて確認したと報告しました。パッチの差分がそのまま攻撃の手がかりになる、という防御側への警告です。"
+  links:
+    - "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
+- date: "2026-11-17"
+  title: "Noeri"
+  org: "Noeri"
+  tags: [business]
+  summary: "スタンフォードのYejin ChoiさんとCarlos Guestrinさんが、会社ごとに専門のAIを育てて持つための新会社Noeriを、1億1000万ドルの調達とともに公開しました。製品の中身はまだ見えません。"
+  links:
+    - "https://noeri.ai/"
+- date: "2026-11-17"
+  title: "Hugging Face Inference Providers × OpenRouter"
+  org: "Hugging Face・OpenRouter"
+  tags: [devtool]
+  summary: "Hugging Faceの推論の窓口が、振り分けをOpenRouterの仕組みに切り替えました。トークン1つで、Hubのオープンウェイトのモデルを、OpenAI形式やAnthropic形式のAPIで呼べます。失敗すると別の提供元に回し、上乗せ料金はありません。"
+  links:
+    - "https://huggingface.co/blog/openrouter"
+- date: "2026-11-17"
+  title: "OpenAI embedded assessments"
+  org: "OpenAI"
+  tags: [security, eval]
+  summary: "Apollo Research、METR、Transluce、Goodfireの4社に、学習途中のモデル、ソースコード、学習データ、監視の仕組みまで見せて、安全性を長期間調べてもらう取り組みを始めました。"
+  note: "評価の結果はまだ出ていません。"
+  links:
+    - "https://openai.com/index/our-first-phase-of-embedded-assessments"
+- date: "2026-11-17"
+  title: "ChatGPT for Healthcare computer-use agents"
+  org: "OpenAI"
+  tags: [service, agent]
+  summary: "画面を読んでクリックや入力をしながら、医療ソフトをまたいで作業するエージェントと、20を超える医療向けプラグインが加わりました。APIのない古い医療ソフトでも、転記や申請の下書きができます。人の承認と操作の記録も付きます。"
+  links:
+    - "https://openai.com/index/advancing-computer-use-for-healthcare-teams/"
+- date: "2026-11-17"
+  title: "ChatGPT for Academic Researchers"
+  org: "OpenAI"
+  tags: [service]
+  summary: "研究者への無料提供を最大20万人に広げ、11/23から先着5万件の申し込みを受け付けます。1件で、本人と共同研究者2人がChatGPT Plusを使えます。"
+  links:
+    - "https://openai.com/index/expanding-chatgpt-for-academic-researchers/"
+- date: "2026-11-17"
+  title: "Perplexity Frontier Research"
+  org: "Perplexity"
+  tags: [research, business]
+  summary: "自律的に研究するAIを作る研究組織を立ち上げました。今は人の募集が中心で、製品はまだありません。"
+  links:
+    - "https://research.perplexity.ai/"
+- date: "2026-11-09"
+  title: "Hyperlight-Unikraft"
+  org: "CNCF・hyperlight-dev"
+  tags: [devtool, security]
+  summary: "Linuxのアプリを作り直さずに、小さな仮想マシン（マイクロVM）に入れて動かす仕組みです。間にUnikraftを挟むことで、PythonやNode.jsなどがそのまま入ります。AIエージェントが書いたコードを動かす使い捨ての箱に使えます。"
+  links:
+    - "https://www.cncf.io/blog/2026/11/09/run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/"
+- date: "2026-12-03"
+  title: "Gemini 4 Live / Gemini 4 Live Translate"
+  org: "Google"
+  tags: [model, media]
+  summary: "音声で会話するモデルと、話した言葉をその場で通訳するモデルです。Gemini 4 Liveは、話しかけてから声が返るまでが0.39秒で、前の世代の1秒超から3倍以上速くなり、考える深さを場面ごとに選べます。Gemini 4 Live Translateは、70以上の言語で通訳の出だしを3秒超から2秒未満に縮め、Google翻訳のアプリとGoogle Meetで配信が始まりました。"
+  note: "速さとTau Voice v2の79.6%はGoogle自身の測定です。APIの料金は3.8 Liveと同じです。日本語の対応は、発表文に言語の一覧がなく未確認です。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    - "https://aistudio.google.com/docs/models/gemini-4-live"
+- date: "2026-12-03"
+  title: "Devin GPU support"
+  org: "Cognition"
+  tags: [agent]
+  summary: "AIエージェントDevinのクラウドの作業用マシン（UbuntuとWindows）に、NVIDIA T4（16GB）を1枚まるごと付けられるようになりました。Unity、Unreal Engine、Godotのゲームを、Devinが自分で動かし、画面を見て直せます。公式の例では、Devinが作ったMinecraftのMODが、CPUではカクカク、T4では滑らかに動きます。"
+  note: "条件を満たす有料のプランだけで、NVIDIAのドライバーは自分で入れます。GPUの時間あたりの料金は未確認です。"
+  links:
+    - "https://devin.ai/blog/devin-gets-a-gpu"
+    - "https://docs.devin.ai/onboard-devin/environment/gpu-support"
+- date: "2026-12-03"
+  title: "How Perplexity defended against an autonomous AI attacker"
+  org: "Perplexity"
+  tags: [security]
+  summary: "自動で動くAIエージェントが、Perplexityのクラウドの鍵とAIサービスの鍵を狙った攻撃の報告です。11/2には13分で約4万8,000回のアクセスがあり、Perplexityは自社のエージェントComputerで使い捨てのアカウントを1つの攻撃にまとめ、全部の試みを止めました。攻撃者のサーバーからは、オープンソースのCairnで攻撃を回していたことと、ほかの2社への侵入も見つかりました。"
+  note: "数字と経緯はPerplexity自身の報告です。ほかの2社の名前と、攻撃者が使ったモデルは分かっていません。"
+  links:
+    - "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+- date: "2026-12-02"
+  title: "Fortnite on Linux（EAC Linux v2）"
+  org: "Epic Games"
+  tags: [other]
+  summary: "Windows版のFortniteを、Protonを通してLinuxで遊べるベータ版が出ました。チート対策のEAC Linux v2は、カーネルのモジュールを入れず、Secure Boot、TPM 2.0、IOMMUなどLinuxに元からある仕組みと、eBPFの処理で守ります。Bazzite、CachyOS、Fedora、Omarchy、Ubuntuで確認済みです。"
+  note: "大会には出られず、Steam DeckとSteam Machineでは動きません。BIOSでSecure BootなどをONにする必要があります。"
+  links:
+    - "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta"
+- date: "2026-12-03"
+  title: "Wellbeing and AI use: a study of 2,000 Claude users"
+  org: "Anthropic"
+  tags: [research]
+  summary: "Claudeの利用者約2,000人に生活の満足度など4つを聞き、半年後に624人へもう一度聞いた調査です。目的を決めて使う人ほど4つとも高く、Claudeを使った時間の長さはほとんど関係がありませんでした。自分の力への自信は半年で4.21から4.12に下がり、18〜24歳では0.27下がりました。"
+  note: "お金を払って参加してもらった観察の調査で、原因と結果は分かりません。参加者はよく使う人と有料の利用者に寄っています。"
+  links:
+    - "https://www.anthropic.com/research/wellbeing-ai-use"
+- date: "2026-12-02"
+  title: "dots in ChatGPT Plus（EEA・英国・スイスにも拡大）"
+  org: "OpenAI"
+  tags: [service]
+  summary: "先回りして用事を片付けるアシスタントdotsが、ChatGPT Plusでも世界中で使えるようになりました。これまで対象外だったEEA、英国、スイスでも、Plus、Pro、Businessで使えます。Enterpriseでは最初からONで、1/13まで追加料金なしで試せます。"
+  note: "dotsがCodexやChatGPT Workで動かした作業は、いつものプランの利用枠から引かれます。"
+  links:
+    - "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+- date: "2026-12-03"
+  title: "AWS AI Factories with Claude and OpenAI models"
+  org: "AWS"
+  tags: [business]
+  summary: "AWSが企業のデータセンターに置いて管理するAI Factoriesで、ClaudeとOpenAIのモデルを、Amazon BedrockのAPIのまま動かせるようになりました。推論は企業の建物の中で行われ、AWS Nitro Systemで、AWSの運用者もモデルの会社もデータに触れない作りです。"
+  note: "使えるモデルは国や地域で変わります。"
+  links:
+    - "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    - "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+- date: "2026-12-03"
+  title: "Visual Studio Code 1.149"
+  org: "Microsoft"
+  tags: [devtool]
+  summary: "GPUで描く滑らかなスクロールと、WebAssemblyを使った速い色分けを、選んで試せるようになりました。PDFをVS Codeの中で開いて検索や差分の表示ができ、/security-review でパスワードのような形の決まっていない秘密も探せます。"
+  links:
+    - "https://code.visualstudio.com/updates"
+- date: "2026-12-02"
+  title: "The demand for frontier intelligence"
+  org: "OpenAI"
+  tags: [research]
+  summary: "ChatGPT BusinessとEnterpriseの利用者が、考える時間の長い上位のモデルに送る依頼は、4/20から11/22までに1人あたり3.5倍になりました。全部の依頼の伸びは1.4倍です。エンジニアやITの部署ほど上位のモデルをよく使い、GDPvalで伸びの大きい部署ほど利用も早く伸びていました（相関0.34）。"
+  links:
+    - "https://openai.com/index/the-demand-for-frontier-intelligence/"
+- date: "2026-12-04"
+  title: "MiniMax M4"
+  org: "MiniMax"
+  tags: [model]
+  summary: "中国のMiniMaxが、全体で2.74兆パラメーター、1語ごとに動くのは660億、100万トークンを読める旗艦モデルを出しました。新しい注意の仕組みMSA2で1語あたりのメモリーを前の版の4分の1にし、残りの多くをSSDに逃がして、HuaweiのAscend 950DTのようなメモリー（HBM）の少ないチップでも速く動かします。料金は100万トークンあたり入力0.8ドル・出力3.1ドルです。"
+  note: "重みは未公開で、公式は「数週間のうちに」とだけ書いています。ライセンスも未発表です。性能と速さの数字はMiniMax自身の測定です。"
+  links:
+    - "https://www.minimax.io/blog/m4"
+    - "https://github.com/MiniMax-AI/MiniMax-M4"
+- date: "2026-12-03"
+  title: "Mistral Crash Dynamics (Crashtral)"
+  org: "Mistral AI"
+  tags: [model, research]
+  summary: "車の正面衝突で、車体がどう潰れ、どこにどれだけ力がかかるかを数秒で予測する物理のモデルです。これまでの有限要素法の計算は、1回に数百〜数千のCPUコアで数時間〜数日かかっていました。8車種・4万回分の計算で学んだ15億パラメーターのモデルは、車ごとの専用のモデルより変形の予測が2.7%正確でした。"
+  note: "試験版で、重みは2027年1月にHugging Faceで公開する予定です。対象は固い壁への正面衝突だけで、実際の開発より粗い網目のデータで学んでいます。"
+  links:
+    - "https://mistral.ai/news/mistral-crash-dynamics/"
+    - "https://arxiv.org/abs/2612.04257"
+- date: "2026-12-03"
+  title: "Forma"
+  org: "wrong-nebula"
+  tags: [devtool, maker]
+  summary: "AIエージェントに3Dの形を作らせるための、Rustだけで書いたモデリングのエンジンです。短い式で箱や穴、面取り、ねじを書き、GLB、STL、3MF、STEPで書き出し、4方向の画像と寸法入りの図面も作ります。MCPサーバーとして使え、READMEの測定ではBlenderを裏で動かす方法より約77倍速く、AIが使うトークンは平均で3.5分の1でした。"
+  note: "12/3に公開された個人の開発者のリポジトリで、数字はREADMEの自己測定です。STEPは平らな面だけで、円柱や曲面（NURBS）は持てません。ライセンスはGPL-3.0です。"
+  links:
+    - "https://github.com/wrong-nebula/forma"
+- date: "2026-12-04"
+  title: "MedGemma 2"
+  org: "Google Research"
+  tags: [model]
+  summary: "Gemma 4を元にした医療向けの重み公開モデルです。電子カルテを調べる命令（FHIR、SQL）を書いて呼び出し、臨床の点数をPythonで計算し、答えに病院の指針の文を引いて付けます。サーバー向けの26B MoEと、ネットにつながない端末でも動くE4Bの2つです。"
+  note: "医師の確認を前提にした開発者向けのモデルで、診断の製品ではありません。ライセンスはHugging Faceで「other」（Health AI Developer Foundationsの条件）です。点数はGoogle自身の測定です。"
+  links:
+    - "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    - "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+- date: "2026-12-04"
+  title: "Cognition at $78B"
+  org: "Cognition"
+  tags: [business, agent]
+  summary: "Devinを作るCognitionが、評価額780億ドルで30億ドル超を集めました。9月の前回の調達から、年あたりの売上の見込みは約9億ドルから14億ドル超に増え、毎日マージされるDevinのプルリクエストは95%増えています。今はDevinの作業の約2割がセキュリティの仕事です。"
+  note: "数字は会社の発表です。前回の評価額480億ドルなどは報道で、公式のブログには書かれていません。"
+  links:
+    - "https://cognition.com/blog/cognition-at-78b"
+- date: "2026-12-03"
+  title: "Project Quantum Leap"
+  org: "Cloudflare"
+  tags: [security]
+  summary: "Cloudflareが、全製品と社内の仕組みを耐量子暗号（量子コンピューターでも解けないように作った暗号）に移す期限を、2029年から2027年に早めました。理由に、米国政府の12/2の共同声明と、AIで暗号の研究が速まったことを挙げています。2027年の初めに、耐量子のMTC証明書を無料で出し始めます。"
+  note: "ブラウザからCloudflareへの接続の73%は、すでに耐量子暗号で守られています。証明書（相手が本物かの確認）の移行はこれからです。"
+  links:
+    - "https://blog.cloudflare.com/project-quantum-leap/"
+- date: "2026-12-04"
+  title: "MAI Transcribe 2.5"
+  org: "Microsoft AI"
+  tags: [model, media]
+  summary: "音声を文字にするモデルの新版です。1時間の音声を6秒未満で文字にし、聞き間違えやすい言葉を最大1万語まで先に教えられます。前の版より、60言語での誤りを23%減らし、話している人の聞き分けも良くなりました。料金は前と同じ1時間0.10ドルです。"
+  note: "精度と速さの比較はMicrosoft自身の測定と、Artificial Analysisの数字です。日本語の精度は未確認です。"
+  links:
+    - "https://microsoft.ai/news/mai-transcribe-2-5/"
+- date: "2026-12-02"
+  title: "Claude for Apple Watch"
+  org: "Anthropic"
+  tags: [service]
+  summary: "Apple Watchに話しかけて、Claudeと声で会話できるアプリです。無料を含む全プランで使え、Claudeが道具を使う前の許可も腕時計で出せます。一度設定すれば、Wi-Fiか携帯の回線があれば、iPhoneが近くになくても使えます。"
+  note: "watchOS 26以降と、最新のClaudeのiPhoneアプリが要ります。Enterpriseでは最初は無効で、管理者が有効にします。"
+  links:
+    - "https://claude.com/changelog/claude-comes-to-apple-watch"
+    - "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+- date: "2026-12-03"
+  title: "Mistral output marking and detection"
+  org: "Mistral AI"
+  tags: [service, security]
+  summary: "Mistralで作った文章やファイルに見えないしるしを付け、AIが作ったものかを調べられるようにしました。コーディングツールのVibeでは最初から付き、APIでは頼んだときだけ付きます。判定は専用のAPIで、文章かファイルを送って調べます。"
+  note: "しるしを消されたときにどこまで見分けられるかは未確認です。"
+  links:
+    - "https://docs.mistral.ai/inference/watermarking/"
+- date: "2026-12-04"
+  title: "GitHub-verified MCP servers（17の連携先を追加）"
+  org: "GitHub"
+  tags: [devtool]
+  summary: "GitHubが確かめたMCPサーバーで、Copilotにつなげるサービスを17増やしました。Azure DevOps、Semgrep、Trello、PlanetScale、Sanityなどで、一度つなげばCopilotのアプリ、CLI、VS Codeで使えます。全プランで試験提供です。"
+  note: "BusinessとEnterpriseでは、管理者がプレビュー機能の設定を有効にする必要があります。"
+  links:
+    - "https://x.com/github/status/2128591162822782983"

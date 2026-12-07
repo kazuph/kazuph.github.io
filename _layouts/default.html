@@ -21,17 +21,22 @@
       <div class="inner header-inner">
         <div class="site-title-block">
           <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-          <p>{{ site.description }}</p>
         </div>
+        <nav class="site-switch" aria-label="Switch between Blog and News">
+          <a class="site-switch__item{% unless page.section == 'news' %} is-active{% endunless %}" href="{{ '/' | relative_url }}"{% unless page.section == 'news' %} aria-current="page"{% endunless %}>Blog</a>
+          <a class="site-switch__item{% if page.section == 'news' %} is-active{% endif %}" href="{{ '/news/' | relative_url }}"{% if page.section == 'news' %} aria-current="page"{% endif %}>News</a>
+        </nav>
       </div>
     </header>
 
     <main class="site-main">
-      <div class="inner content-layout">
+      <div class="inner content-layout{% if page.hide_sidebar %} content-layout--full{% endif %}">
         <section class="primary-content">
           {{ content }}
         </section>
-        {% include sidebar.html %}
+        {% unless page.hide_sidebar %}
+          {% include sidebar.html %}
+        {% endunless %}
       </div>
     </main>
 
