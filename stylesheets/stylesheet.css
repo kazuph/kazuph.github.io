@@ -563,7 +563,7 @@ a:hover {
 }
 
 .post-card-header {
-  padding: 18px 18px 14px;
+  padding: 20px 20px 16px;
 }
 
 .post-card-thumb {
@@ -596,7 +596,7 @@ a:hover {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 14px 18px 20px;
+  padding: 16px 20px 20px;
 }
 
 .post-card h3 {

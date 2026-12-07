@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% include head_meta.html %}
-    <link rel="stylesheet" type="text/css" media="screen" href="{{ '/stylesheets/stylesheet.css' | relative_url }}">
+    <link rel="stylesheet" type="text/css" media="screen" href="{{ '/stylesheets/stylesheet.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="icon" href="{{ '/images/favicons/favicon.ico' | relative_url }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicons/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="512x512" href="{{ '/images/favicons/favicon-512x512.png' | relative_url }}">
