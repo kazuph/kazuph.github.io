@@ -24,7 +24,7 @@ layout: default
   <div class="post-body">
     {% if page.hero_video %}
       <figure>
-        <video controls muted loop playsinline preload="metadata"{% if page.hero_video_poster %} poster="{{ page.hero_video_poster | relative_url }}"{% endif %}>
+        <video controls muted playsinline preload="metadata"{% if page.hero_video_poster %} poster="{{ page.hero_video_poster | relative_url }}"{% endif %}>
           <source src="{{ page.hero_video | relative_url }}" type="video/mp4">
         </video>
         {% if page.hero_video_caption %}

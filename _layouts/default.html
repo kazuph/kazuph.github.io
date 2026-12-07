@@ -112,7 +112,8 @@
           if (tagName === 'video') {
             media.controls = true;
             media.autoplay = true;
-            media.loop = true;
+            media.loop = false;
+            media.removeAttribute('loop');
           }
           content.replaceChildren(media);
           overlay.hidden = false;

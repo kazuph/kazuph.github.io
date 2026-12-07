@@ -75,7 +75,7 @@ RTX 3090 単体で、標準尺である 5.625秒の音声付き動画（90フレ
 
 <div class="h3-vid-grid">
   <figure class="h3-vid-card">
-    <video controls playsinline loop preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/v2_fl2va_kyoto_loop.mp4"></video>
+    <video controls playsinline preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/v2_fl2va_kyoto_loop.mp4"></video>
     <figcaption>FL2VA：先頭・末尾フレーム指定のシームレスループ動画（768×448 / 5.625秒）</figcaption>
   </figure>
   <figure class="h3-vid-card">
@@ -100,6 +100,15 @@ CLI だけでプロンプトや参照画像を切り替え続けるのは手間�
 - **DWD リファイナーの `illegal memory access`（`dwd.cu:493`）**：重み読み込み時のプレフィックス判定を `starts_with("dwd_pixel_refiner.")` と狭く書いていたため、一部の `dwd_` テンソルが未ロードのままカーネルへ渡りクラッシュした。判定を `starts_with("dwd_")` へ広げて解消した。
 - **Video VAE エンコーダーの `cuBLAS status=7`**：`video_vae_enc.cu` でフレーム全体を一括 `im2col` しようとしてワークスペースが溢れた。行ストライプ単位の `im2col` と `cublasSgemm` へ組み直すことで、常駐 VRAM ゼロの単フレームエンコードが通るようになった。
 - **組み込み Web UI の接続ハング**：最小構成の HTTP サーバーに読み込みタイムアウトを設定していなかったため、ブラウザの Keep-Alive 接続が残ったまま後続リクエストが詰まった。ソケットに 5秒の読み込みタイムアウト（`set_read_timeout(5s)`）を入れて解消した。
+
+## 今後の改善計画
+
+参考にした [sfumato-ai/tela](https://github.com/sfumato-ai/tela) 側では `v0.4.36`〜`v0.5.1`（2026年12月6〜7日）にかけて大きな更新が入っている。`h3-engine` にはまだ取り込めていないため、次の優先順で反映していく予定だ。
+
+- **RoPE マスクのアライン修正と動きベクトル読み取り修正（`v0.5.1` / PR #102）**：長尺生成や参照動画入力時の位置埋め込みズレを防ぎ、映像の一貫性を上げる。
+- **複数参照（`<Video 1..K>`）の同時 Ref2VA とマルチ LoRA スタック（`v0.4.36` / PR #93・`v0.5.0`）**：現在の単一参照画像から複数キャラクター・参照動画の同時指定へ拡張し、複数 LoRA の動的な重ね掛けにも対応する。
+- **MultiDiffusion の音声キャリー対称キャップと `||` ビート分割改善（`v0.4.37` / PR #96）**：15秒超の連続動画でウィンドウ境界の音声つながりを安定させる。
+- **コアのモデル非依存化と設定駆動の Qwen-VL ローダー（`v0.5.0` / PR #100）**：固定ハードコードを減らし、後続の蒸留チェックポイントや別モデルへの差し替えを容易にする。
 
 ## おわりに
 
