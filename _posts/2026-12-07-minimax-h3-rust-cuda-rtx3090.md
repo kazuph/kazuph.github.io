@@ -1,0 +1,64 @@
+---
+layout: post
+title: "RTX 3090向けにMiniMax H3のRust+CUDA SM86推論エンジンを自作し、640×384を5.95秒・15秒超の連続動画とFL2VA/Ref2VA・Web UIまで動かした"
+date: 2026-12-07
+description: "RTX 3090（24GB）でMiniMax H3とpi-H3 v1.5 DWDを実用速度で回すため、RustとCUDA SM86カーネルで単一バイナリの推論エンジンh3-engineを実装し、15秒超のMultiDiffusion・FL2VA/Ref2VA・組み込みWeb UIまで統合した記録。"
+full_ai: true
+full_ai_model: Gemini 3.6 Pro
+---
+
+<style>
+.post-body table { width: 100%; table-layout: auto; font-size: 0.92em; }
+.post-body table th, .post-body table td { white-space: normal; word-break: break-word; vertical-align: top; }
+.post-body table td:first-child { white-space: nowrap; }
+</style>
+
+## はじめに
+
+動画生成モデルの MiniMax H3 を自宅の RTX 3090（VRAM 24GB、SM86）で回そうとすると、Python と PyTorch ベースの実行系ではメモリーの断片化とカーネル起動のオーバーヘッドが大きく、待ち時間が実用ラインに乗りにくい。そこで、DiT 本体・DWD リファイナー・テキストエンコーダー・Video/Audio VAE をすべて Rust と手書き CUDA SM86 カーネルで束ねた単一バイナリの推論エンジン `h3-engine` を作った。ソースコード一式は [kazuph/qwen-3.5-chat（ops/h3-engine）](https://github.com/kazuph/qwen-3.5-chat/tree/main/ops/h3-engine) に公開している。
+
+## 構成と高速化の要点
+
+`h3-engine` は PyTorch ランタイムを一切使わず、Rust のホスト制御コードと `cuda/` 配下の専用 CUDA カーネル群だけで推論を完結させる。主な高速化と省メモリー化の実装は次のとおりだ。
+
+| モジュール | ファイル | 実装内容 |
+|---|---|---|
+| Attention（SM86） | `cuda/attention_sm86.cu` | SageAttention INT8-QK、`cp.async` による V-DMA オーバーラップ、SpargeAttn Stage-2 PV-Skip |
+| DWD リファイナー | `cuda/dwd.cu` | WMMA 実装、ブロック境界をまたぐ正確な 3D シフトウィンドウ、無劣化 Dense Attention を既定化 |
+| テキストエンコーダー | `cuda/nvfp4_qwen.cu` | 16要素 NVFP4 逆量子化、Qwen3-VL の単一スイープ複数プロンプト同時エンコード、LRU キャッシュ |
+| Video / Audio VAE | `cuda/video_vae_enc.cu` / `cuda/audio_vae.cu` | 常駐 VRAM ゼロの単フレーム Video VAE エンコーダー（行ストライプ `im2col` + `cublasSgemm`）、音声 VAE デコード |
+| ホスト転送・メモリー | `src/` | 2MiB `MADV_HUGEPAGE` pinned slab によるホスト側スラブ確保と動的 `frame_rows` 制御 |
+
+<p class="table-caption">表1：<code>h3-engine</code>の主要モジュール構成（<code>ops/h3-engine</code>）。</p>
+
+## 推論時間の実測
+
+RTX 3090 単体で 2 ステップ生成の推論時間を測った結果、段階的なカーネル最適化によって 640×384 で 5.95秒、768×448 で 9.12秒まで短縮できた。
+
+| 解像度（2ステップ） | 最適化段階 | 生成時間 |
+|---|---|---:|
+| 768×448 | SageAttention SM86 INT8-QK + WMMA DWD | 9.79秒 |
+| 768×448 | + `cp.async` V-DMA + 動的 `frame_rows` + 16要素 NVFP4 逆量子化 | **9.12秒** |
+| 640×384 | + `cp.async` V-DMA + 動的 `frame_rows` + 16要素 NVFP4 逆量子化 | **5.95秒** |
+
+<p class="table-caption">表2：RTX 3090（SM86）での<code>h3-engine</code> 2ステップ動画生成時間の実測値。</p>
+
+## 15秒超の連続動画とFL2VA・Ref2VA対応
+
+短尺の T2VA だけでなく、実務や制作で使うための長尺生成と画像参照モードもエンジン本体へ組み込んだ。
+
+- **Flat-VRAM MultiDiffusion（15秒超の連続動画）**：VRAM 使用量を一定に保ったまま時間軸をスライドして 15秒以上の動画を生成できる。プロンプトを `||` で区切るビート指定と、過去フレームの履歴を保つ `pin` モードに対応した。
+- **FL2VA（先頭・末尾フレーム指定）と Ref2VA（参照キャラクター転移）**：`cuda/video_vae_enc.cu` を常駐 VRAM ゼロの単フレームエンコーダーとして実装し、生成前に参照画像や先頭・末尾フレームを潜在空間へエンコードしてから解放する構成にした。これにより RTX 3090 の 24GB 枠を圧迫せずに、ループ動画やキャラクター維持の Ref2VA 生成が回る。
+
+## 組み込みWeb UI
+
+CLI だけでプロンプトや参照画像を切り替え続けるのは手間がかかるため、`h3-engine` 自体に HTTP サーバーと Web UI（ポート `8196`）を内蔵した。
+
+- キャッシュ済み JPEG サムネイルのタイルギャラリー一覧（`/list`・`/thumb/`・`/files/`・`/upload`）
+- 参照画像（`ref_image`）や先頭・末尾フレーム（`first_frame` / `last_frame`）のミニサムネイルをタイルとプレイヤーに表示
+- 生成中の 0.1秒刻みライブ経過タイマー
+- タイムスタンプ付きの一意な出力ファイル名と、生成条件を残す `.mp4.json` メタデータサイドカーの自動保存
+
+## おわりに
+
+Rust と手書き CUDA SM86 カーネルで `h3-engine` を組んだことで、RTX 3090 1枚のまま 640×384 を 5.95秒で回し、15秒超の MultiDiffusion・FL2VA・Ref2VA を内蔵 Web UI からそのまま操作できるようになった。
