@@ -25,10 +25,7 @@ description: 調査ノート、実装ログ、AI エージェントとの試行�
         {% endif %}
       {% endunless %}
       {% assign card_image = card_image | default: site.og_image %}
-      <a class="post-card-thumb" href="{{ post.url | relative_url }}" aria-label="{{ post.title }}を開く">
-        <img src="{{ card_image }}" alt="" loading="lazy">
-      </a>
-      <div class="post-card-body">
+      <div class="post-card-header">
         <p class="post-date">{{ post.date | date: "%Y-%m-%d" }}</p>
         <h3>
           <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
@@ -38,6 +35,11 @@ description: 調査ノート、実装ログ、AI エージェントとの試行�
           {% endunless %}
           {% include hatena_bookmark_count.html url=bookmark_url %}
         </h3>
+      </div>
+      <a class="post-card-thumb" href="{{ post.url | relative_url }}" aria-label="{{ post.title }}を開く">
+        <img src="{{ card_image }}" alt="" loading="lazy">
+      </a>
+      <div class="post-card-body">
         {% if post.description %}
           <p>{{ post.description }}</p>
         {% else %}

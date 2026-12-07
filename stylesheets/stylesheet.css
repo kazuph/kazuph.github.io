@@ -562,11 +562,16 @@ a:hover {
   box-shadow: 0 12px 28px rgba(23, 74, 124, 0.07);
 }
 
+.post-card-header {
+  padding: 18px 18px 14px;
+}
+
 .post-card-thumb {
   position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1200 / 630;
+  border-top: 1px solid #e6edf3;
   border-bottom: 1px solid #e6edf3;
   background: #f7fbff;
 }
@@ -591,11 +596,11 @@ a:hover {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 18px 18px 20px;
+  padding: 14px 18px 20px;
 }
 
 .post-card h3 {
-  margin: 4px 0 8px;
+  margin: 4px 0 0;
   font-size: 21px;
   line-height: 1.25;
 }
