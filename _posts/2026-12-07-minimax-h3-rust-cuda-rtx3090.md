@@ -25,7 +25,13 @@ full_ai_model: Gemini 4 Neon
 
 ## 構成と高速化の要点
 
-`h3-engine` は PyTorch ランタイムを一切使わず、Rust のホスト制御コードと `cuda/` 配下の専用 CUDA カーネル群だけで推論を完結させる。主な高速化と省メモリー化の実装は次のとおりだ。
+`h3-engine` は「Rust + CUDA」構成だが、GPU カーネルのコンパイルには **C++20（`nvcc -std=c++20`）** を使っている。理由は役割分担にある。SM86 の Tensor Core（WMMA）や CUTLASS テンプレート、`cp.async` 非同期転送といった GPU 低レイヤー命令は NVIDIA 公式ツールチェーンの CUDA C++20 で書くのが最も確実で速い。一方、2MiB Hugepage スラブのメモリー管理、MultiDiffusion や FL2VA/Ref2VA のスケジュール制御、safetensors ローダー、内蔵 HTTP サーバー・Web UI といったホスト側処理は Rust の方が安全かつ単一バイナリにまとめやすい。
+
+そのため、`cargo build` 時に `build.rs` が `.cu` ファイル 9本を `nvcc -std=c++20` でコンパイルして静的ライブラリ `libh3_cuda.a` を生成し、C ABI（`extern "C"`）経由で Rust 実行ファイル 1本に静的リンクする構成にした。Python や PyTorch ランタイムは一切使わない。
+
+![h3-engine の Rust × CUDA C++20 単一バイナリ構成](/images/posts/minimax-h3-rust-cuda-rtx3090/arch-rust-cuda.png)
+
+主な高速化と省メモリー化の実装は次のとおりだ。
 
 | モジュール | ファイル | 実装内容 |
 |---|---|---|
