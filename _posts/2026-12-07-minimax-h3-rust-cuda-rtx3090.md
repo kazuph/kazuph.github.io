@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "RTX 3090向けにMiniMax H3のRust+CUDA SM86推論エンジンを自作し、640×384を5.95秒・15秒超の連続動画とFL2VA/Ref2VA・Web UIまで動かした"
+title: "RTX 3090向けにMiniMax H3のRust+CUDA SM86推論エンジンを自作し、5.6秒動画(640×384)を5.95秒・15秒超の連続動画とFL2VA/Ref2VA・Web UIまで動かした"
 date: 2026-12-07
-description: "RTX 3090（24GB）でMiniMax H3とpi-H3 v1.5 DWDを実用速度で回すため、RustとCUDA SM86カーネルで単一バイナリの推論エンジンh3-engineを実装し、15秒超のMultiDiffusion・FL2VA/Ref2VA・組み込みWeb UIまで統合した記録。"
+description: "RTX 3090（24GB）でMiniMax H3とpi-H3 v1.5 DWDを実用速度で回すため、RustとCUDA SM86カーネルで単一バイナリの推論エンジンh3-engineを実装し、5.6秒（90フレーム・16fps・音声付き）の動画を5.95秒で生成できる環境と15秒超のMultiDiffusion・FL2VA/Ref2VA・組み込みWeb UIまで統合した記録。"
 full_ai: true
 full_ai_model: Gemini 3.6 Pro
 ---
@@ -33,15 +33,15 @@ full_ai_model: Gemini 3.6 Pro
 
 ## 推論時間の実測
 
-RTX 3090 単体で 2 ステップ生成の推論時間を測った結果、段階的なカーネル最適化によって 640×384 で 5.95秒、768×448 で 9.12秒まで短縮できた。
+RTX 3090 単体で、標準尺である 5.625秒の音声付き動画（90フレーム / 16fps、`latent_t=27`、2ステップ）の生成時間を測った結果、段階的なカーネル最適化によって 640×384 で 5.95秒（ほぼリアルタイムの 1.06倍）、768×448 で 9.12秒まで短縮できた。
 
-| 解像度（2ステップ） | 最適化段階 | 生成時間 |
+| 解像度（5.625秒 / 90f@16fps / 2ステップ） | 最適化段階 | 生成時間 |
 |---|---|---:|
 | 768×448 | SageAttention SM86 INT8-QK + WMMA DWD | 9.79秒 |
 | 768×448 | + `cp.async` V-DMA + 動的 `frame_rows` + 16要素 NVFP4 逆量子化 | **9.12秒** |
 | 640×384 | + `cp.async` V-DMA + 動的 `frame_rows` + 16要素 NVFP4 逆量子化 | **5.95秒** |
 
-<p class="table-caption">表2：RTX 3090（SM86）での<code>h3-engine</code> 2ステップ動画生成時間の実測値。</p>
+<p class="table-caption">表2：RTX 3090（SM86）での<code>h3-engine</code> 5.625秒（90フレーム / 16fps・音声付き）2ステップ動画生成時間の実測値。</p>
 
 ## 15秒超の連続動画とFL2VA・Ref2VA対応
 
@@ -69,4 +69,4 @@ CLI だけでプロンプトや参照画像を切り替え続けるのは手間�
 
 ## おわりに
 
-Rust と手書き CUDA SM86 カーネルで `h3-engine` を組んだことで、RTX 3090 1枚のまま 640×384 を 5.95秒で回し、15秒超の MultiDiffusion・FL2VA・Ref2VA を内蔵 Web UI からそのまま操作できるようになった。
+Rust と手書き CUDA SM86 カーネルで `h3-engine` を組んだことで、RTX 3090 1枚のまま 5.625秒（90フレーム / 16fps・音声付き）の 640×384 動画を 5.95秒で回し、15秒超の MultiDiffusion・FL2VA・Ref2VA を内蔵 Web UI からそのまま操作できるようになった。
