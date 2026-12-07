@@ -21,7 +21,7 @@ full_ai_model: Gemini 4 Neon
 
 ## はじめに
 
-動画生成モデルの MiniMax H3 を自宅の RTX 3090（VRAM 24GB、SM86）で回そうとすると、Python と PyTorch ベースの実行系ではメモリーの断片化とカーネル起動のオーバーヘッドが大きく、待ち時間が実用ラインに乗りにくい。そこで、DiT 本体・DWD リファイナー・テキストエンコーダー・Video/Audio VAE をすべて Rust と手書き CUDA SM86 カーネルで束ねた単一バイナリの推論エンジン `h3-engine` を作った。ソースコード一式は [kazuph/qwen-3.5-chat（ops/h3-engine）](https://github.com/kazuph/qwen-3.5-chat/tree/main/ops/h3-engine) に公開している。
+動画生成モデルの MiniMax H3 を自宅の RTX 3090（VRAM 24GB、SM86）で回そうとすると、Python と PyTorch ベースの実行系ではメモリーの断片化とカーネル起動のオーバーヘッドが大きく、待ち時間が実用ラインに乗りにくい。そこで、DiT 本体・DWD リファイナー・テキストエンコーダー・Video/Audio VAE をすべて Rust と手書き CUDA SM86 カーネルで束ねた単一バイナリの推論エンジン `h3-engine` を作った。
 
 ## 構成と高速化の要点
 
@@ -35,7 +35,7 @@ full_ai_model: Gemini 4 Neon
 | Video / Audio VAE | `cuda/video_vae_enc.cu` / `cuda/audio_vae.cu` | 常駐 VRAM ゼロの単フレーム Video VAE エンコーダー（行ストライプ `im2col` + `cublasSgemm`）、音声 VAE デコード |
 | ホスト転送・メモリー | `src/` | 2MiB `MADV_HUGEPAGE` pinned slab によるホスト側スラブ確保と動的 `frame_rows` 制御 |
 
-<p class="table-caption">表1：<code>h3-engine</code>の主要モジュール構成（<code>ops/h3-engine</code>）。</p>
+<p class="table-caption">表1：<code>h3-engine</code>の主要モジュール構成。</p>
 
 ## 推論時間の実測
 
