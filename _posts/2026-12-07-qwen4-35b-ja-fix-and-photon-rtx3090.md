@@ -11,6 +11,26 @@ full_ai_model: Gemini 4 Neon
 .post-body table { width: 100%; table-layout: auto; font-size: 0.88em; }
 .post-body table th, .post-body table td { white-space: normal; word-break: break-word; vertical-align: top; padding: 0.45rem 0.55rem; }
 .post-body table td:first-child { white-space: nowrap; }
+
+.nk-demo { margin: 1.4rem 0 1.8rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.nk-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.9rem; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
+.nk-demo-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.nk-demo-tab { appearance: none; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 0.78rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 999px; cursor: pointer; }
+.nk-demo-tab.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.nk-demo-replay { appearance: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 0.76rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 6px; cursor: pointer; }
+.nk-demo-replay:hover { background: #e2e8f0; }
+.nk-demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e2e8f0; }
+@media (max-width: 640px) { .nk-demo-grid { grid-template-columns: 1fr; } }
+.nk-demo-pane { background: #ffffff; padding: 0.85rem 0.95rem; display: flex; flex-direction: column; min-height: 185px; }
+.nk-demo-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.78rem; font-weight: 700; }
+.nk-badge-raw { background: #fee2e2; color: #b91c1c; padding: 0.14rem 0.5rem; border-radius: 999px; }
+.nk-badge-fix { background: #dcfce7; color: #15803d; padding: 0.14rem 0.5rem; border-radius: 999px; }
+.nk-demo-stat { font-size: 0.72rem; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nk-demo-out { font-size: 0.86rem; line-height: 1.7; color: #1e293b; white-space: pre-wrap; word-break: break-word; }
+.nk-hit-bad { background: #fecaca; color: #991b1b; font-weight: 700; padding: 0 0.2rem; border-radius: 3px; border-bottom: 2px solid #dc2626; }
+.nk-hit-ok { background: #bbf7d0; color: #166534; font-weight: 700; padding: 0 0.2rem; border-radius: 3px; }
+.nk-cursor { display: inline-block; width: 0.45em; height: 1.05em; background: #0f172a; vertical-align: -0.15em; margin-left: 1px; animation: nk-blink 0.8s steps(2, start) infinite; }
+@keyframes nk-blink { to { visibility: hidden; } }
 </style>
 
 ## はじめに
@@ -18,6 +38,144 @@ full_ai_model: Gemini 4 Neon
 RTX 3090（VRAM 24GB）で `Qwen4-35B-A3B-UD-IQ4_XS` を普段使いしようとすると、2つの課題にぶつかる。1つは日本語で応答させたときに簡体字中国語やハングルが混ざる問題、もう1つは 20,000トークン規模の長文コンテキストを入れたときの待ち時間だ。
 
 そこで、①GGUF の出力重みへの直接パッチによる日本語修正、②富士通の階層的自己回帰モデル [PHOTON（arXiv:2512.20687）](https://arxiv.org/abs/2512.20687) を Colab A100-40GB 上で Qwen4-35B-A3B に適用する蒸留実験、③学習不要のまま `llama.cpp` の QSA インデクサーを最適化する **PHOTON-QSA v2** の3段階を実機で検証した。使用したスクリプトとパッチはすべて [kazuph/qwen-3.5-chat（ops/photon-qwen4）](https://github.com/kazuph/qwen-3.5-chat/tree/main/ops/photon-qwen4) と [patch_qwen4_ja.py](https://github.com/kazuph/qwen-3.5-chat/blob/main/ops/scripts/patch_qwen4_ja.py) に置いている。
+
+<div class="nk-demo" id="nk-demo">
+  <div class="nk-demo-bar">
+    <div class="nk-demo-tabs" role="tablist">
+      <button type="button" class="nk-demo-tab is-active" data-case="0">量子コンピュータ解説</button>
+      <button type="button" class="nk-demo-tab" data-case="1">ビジネス謝罪メール</button>
+      <button type="button" class="nk-demo-tab" data-case="2">和風パスタレシピ</button>
+    </div>
+    <button type="button" class="nk-demo-replay" id="nk-replay">↻ 再生</button>
+  </div>
+  <div class="nk-demo-grid">
+    <div class="nk-demo-pane">
+      <div class="nk-demo-head">
+        <span class="nk-badge-raw">そのまま（パッチ前）</span>
+        <span class="nk-demo-stat" id="nk-stat-l">中韓混入: 0</span>
+      </div>
+      <div class="nk-demo-out" id="nk-out-l"></div>
+    </div>
+    <div class="nk-demo-pane">
+      <div class="nk-demo-head">
+        <span class="nk-badge-fix">脳クチュ後（パッチ後）</span>
+        <span class="nk-demo-stat" id="nk-stat-r">中韓混入: 0</span>
+      </div>
+      <div class="nk-demo-out" id="nk-out-r"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var CASES = [
+    {
+      left: [
+        { t: "一方、量子ビットは「0 と 1 を同時に重ねる状態（重ね合わせ）」を取れます。\n\n> 💡 この「重ね合わせ」 " },
+        { t: "덕분에", c: "bad" },
+        { t: "、2量子ビットなら4通りの可能性を同時に扱え、30量子ビットなら約10億通り。\n\n古典コンピュータは、問題を 一" },
+        { t: "步步", c: "bad" },
+        { t: "・逐次的に 解いていきます。" }
+      ],
+      right: [
+        { t: "一方、量子ビットは「0 と 1 を同時に重ねる状態（重ね合わせ）」を取れます。\n\n> 💡 この「重ね合わせ」" },
+        { t: "により", c: "ok" },
+        { t: "、n個の量子ビットなら2ⁿ通りの状態を一度に扱える計算能力が生まれます。50個の量子ビットで約1000兆通りの状態を" },
+        { t: "同時操作", c: "ok" },
+        { t: "できるわけです。" }
+      ]
+    },
+    {
+      left: [
+        { t: "【納期変更内容】\n・旧納品予定日：〇月〇日（〇）\n・新納品予定日：〇月〇日（〇）\n・遅延日数：2日" },
+        { t: "间", c: "bad" },
+        { t: "\n\n新しい納品予定日につきましては、品質管理の徹底と確実な納品を最優先に" },
+        { t: "考虑", c: "bad" },
+        { t: "し、最短の日程として設定させていただきました。" }
+      ],
+      right: [
+        { t: "【納期変更内容】\n・旧納品予定日：〇月〇日（〇）\n・新納品予定日：〇月〇日（〇）\n・遅延日数：2日" },
+        { t: "分", c: "ok" },
+        { t: "\n\n新しいスケジュールとしまして、上記の通り2日後の納品を予定しております。品質管理の観点から、納期を前倒しする調整も" },
+        { t: "検討", c: "ok" },
+        { t: "いたしましたが、現在のところ上記の日時が最速のご対応となる状況でございます。" }
+      ]
+    },
+    {
+      left: [
+        { t: "# 🍝 冷蔵庫の余り物・和風パスタ（15分）\n\n## 「お茶漬け" },
+        { t: "风", c: "bad" },
+        { t: "·のり和風パスタ」\n\n| タンパク | 野菜 |\n| " },
+        { t: "햄", c: "bad" },
+        { t: "（ハム）・残った唐揚げ | きのこ類（しいたけ・しめじ） |" }
+      ],
+      right: [
+        { t: "# 🍝 冷蔵庫の余り物・和風パスタ（15分）\n\n## 「お茶漬け" },
+        { t: "風", c: "ok" },
+        { t: "」梅と大葉のあさりパスタ\n\n・パスタ 100g\n・あさり 100g ※なければツナ・" },
+        { t: "ハム", c: "ok" },
+        { t: "でもOK\n・大葉 2〜3枚 / 梅干し 1個" }
+      ]
+    }
+  ];
+  function flatten(segs) {
+    var out = [];
+    for (var i = 0; i < segs.length; i++) {
+      var chars = Array.from(segs[i].t);
+      for (var j = 0; j < chars.length; j++) out.push({ ch: chars[j], c: segs[i].c || "" });
+    }
+    return out;
+  }
+  function renderSlice(tokens, n, active) {
+    var html = "", badCount = 0;
+    for (var i = 0; i < n && i < tokens.length; i++) {
+      var tk = tokens[i];
+      var esc = tk.ch === "&" ? "&amp;" : tk.ch === "<" ? "&lt;" : tk.ch === ">" ? "&gt;" : tk.ch;
+      if (tk.c === "bad") { html += '<span class="nk-hit-bad">' + esc + "</span>"; badCount++; }
+      else if (tk.c === "ok") { html += '<span class="nk-hit-ok">' + esc + "</span>"; }
+      else { html += esc; }
+    }
+    if (active) html += '<span class="nk-cursor"></span>';
+    return { html: html, badCount: badCount };
+  }
+  var outL = document.getElementById("nk-out-l");
+  var outR = document.getElementById("nk-out-r");
+  var statL = document.getElementById("nk-stat-l");
+  var statR = document.getElementById("nk-stat-r");
+  var tabs = document.querySelectorAll(".nk-demo-tab");
+  var replayBtn = document.getElementById("nk-replay");
+  var curIdx = 0, timer = null, loopTimer = null;
+  function play(idx) {
+    curIdx = idx;
+    if (timer) clearInterval(timer);
+    if (loopTimer) clearTimeout(loopTimer);
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("is-active", i === idx);
+    var tokL = flatten(CASES[idx].left);
+    var tokR = flatten(CASES[idx].right);
+    var maxLen = Math.max(tokL.length, tokR.length);
+    var pos = 0;
+    timer = setInterval(function() {
+      pos += 2;
+      var done = pos >= maxLen;
+      var rL = renderSlice(tokL, pos, !done && pos < tokL.length);
+      var rR = renderSlice(tokR, pos, !done && pos < tokR.length);
+      outL.innerHTML = rL.html;
+      outR.innerHTML = rR.html;
+      statL.textContent = "中韓混入: " + rL.badCount + "文字";
+      statR.textContent = "中韓混入: 0文字";
+      if (done) {
+        clearInterval(timer);
+        timer = null;
+        loopTimer = setTimeout(function() { play((curIdx + 1) % CASES.length); }, 4200);
+      }
+    }, 38);
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    (function(k) { tabs[k].addEventListener("click", function() { play(k); }); })(i);
+  }
+  replayBtn.addEventListener("click", function() { play(curIdx); });
+  play(0);
+})();
+</script>
 
 ## GGUFのoutput.weight直接パッチで中韓文字混入をゼロにする
 
