@@ -11,6 +11,12 @@ full_ai_model: Gemini 4 Neon
 .post-body table { width: 100%; table-layout: auto; font-size: 0.92em; }
 .post-body table th, .post-body table td { white-space: normal; word-break: break-word; vertical-align: top; }
 .post-body table td:first-child { white-space: nowrap; }
+.h3-vid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.1rem 0 1.5rem; }
+@media (max-width: 640px) { .h3-vid-grid { grid-template-columns: 1fr; } }
+.h3-vid-card { margin: 0; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #0f172a; }
+.h3-vid-card.is-full { margin: 1.1rem 0 1.5rem; }
+.h3-vid-card video { display: block; width: 100%; height: auto; background: #000; }
+.h3-vid-card figcaption { padding: 0.5rem 0.75rem; font-size: 0.8rem; line-height: 1.45; color: #cbd5e1; background: #0f172a; }
 </style>
 
 ## はじめに
@@ -43,12 +49,40 @@ RTX 3090 単体で、標準尺である 5.625秒の音声付き動画（90フレ
 
 <p class="table-caption">表2：RTX 3090（SM86）での<code>h3-engine</code> 5.625秒（90フレーム / 16fps・音声付き）2ステップ動画生成時間の実測値。</p>
 
+<div class="h3-vid-grid">
+  <figure class="h3-vid-card">
+    <video controls playsinline preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/h3_640_2step_rt.mp4"></video>
+    <figcaption>640×384 / 5.625秒（16fps・音声付き）— RTX 3090 で生成時間 5.95秒</figcaption>
+  </figure>
+  <figure class="h3-vid-card">
+    <video controls playsinline preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/h3_768_2step_v2.mp4"></video>
+    <figcaption>768×448 / 5.625秒（16fps・音声付き）— RTX 3090 で生成時間 9.12秒</figcaption>
+  </figure>
+</div>
+
 ## 15秒超の連続動画とFL2VA・Ref2VA対応
 
 短尺の T2VA だけでなく、実務や制作で使うための長尺生成と画像参照モードもエンジン本体へ組み込んだ。
 
 - **Flat-VRAM MultiDiffusion（15秒超の連続動画）**：VRAM 使用量を一定に保ったまま時間軸をスライドして 15秒以上の動画を生成できる。プロンプトを `||` で区切るビート指定と、過去フレームの履歴を保つ `pin` モードに対応した。
+
+<figure class="h3-vid-card is-full">
+  <video controls playsinline preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/v2_long_15s_kyoto_multidiffusion.mp4"></video>
+  <figcaption>Flat-VRAM MultiDiffusion による 15.0秒連続動画（768×448 / 16fps・音声付き）</figcaption>
+</figure>
+
 - **FL2VA（先頭・末尾フレーム指定）と Ref2VA（参照キャラクター転移）**：`cuda/video_vae_enc.cu` を常駐 VRAM ゼロの単フレームエンコーダーとして実装し、生成前に参照画像や先頭・末尾フレームを潜在空間へエンコードしてから解放する構成にした。これにより RTX 3090 の 24GB 枠を圧迫せずに、ループ動画やキャラクター維持の Ref2VA 生成が回る。
+
+<div class="h3-vid-grid">
+  <figure class="h3-vid-card">
+    <video controls playsinline loop preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/v2_fl2va_kyoto_loop.mp4"></video>
+    <figcaption>FL2VA：先頭・末尾フレーム指定のシームレスループ動画（768×448 / 5.625秒）</figcaption>
+  </figure>
+  <figure class="h3-vid-card">
+    <video controls playsinline preload="metadata" src="/assets/videos/minimax-h3-rust-cuda-rtx3090/v2_ref2va_mage_hilltop.mp4"></video>
+    <figcaption>Ref2VA：参照キャラクター維持による動画生成（768×448 / 5.625秒）</figcaption>
+  </figure>
+</div>
 
 ## 組み込みWeb UI
 
