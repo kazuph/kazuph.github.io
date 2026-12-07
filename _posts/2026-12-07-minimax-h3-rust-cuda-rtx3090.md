@@ -4,7 +4,7 @@ title: "RTX 3090向けにMiniMax H3のRust+CUDA SM86推論エンジンを自作�
 date: 2026-12-07
 description: "RTX 3090（24GB）でMiniMax H3とpi-H3 v1.5 DWDを実用速度で回すため、RustとCUDA SM86カーネルで単一バイナリの推論エンジンh3-engineを実装し、5.6秒（90フレーム・16fps・音声付き）の動画を5.95秒で生成できる環境と15秒超のMultiDiffusion・FL2VA/Ref2VA・組み込みWeb UIまで統合した記録。"
 full_ai: true
-full_ai_model: Gemini 3.6 Pro
+full_ai_model: Gemini 4 Neon
 ---
 
 <style>
