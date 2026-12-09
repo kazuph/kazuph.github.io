@@ -1116,3 +1116,114 @@
   note: "BusinessとEnterpriseでは、管理者がプレビュー機能の設定を有効にする必要があります。"
   links:
     - "https://x.com/github/status/2128591162822782983"
+- date: "2026-12-06"
+  title: "Joint statement on recent advances in cryptography"
+  org: "OpenAI・Anthropic"
+  tags: [security, research]
+  summary: "OpenAIとAnthropicの研究者が、まだ出していないモデルを試す中で、インターネットを守る暗号の一部に弱点を別々に見つけたと共同で発表しました。弱点は暗号の土台の数学にあり、前からあったものです。米国政府の12/2の共同声明が触れたのはこの発見で、両社は2027年の前半までに自社の仕組みを耐量子暗号へ移します。"
+  note: "どの暗号のどこが弱いかと、公開の時期は出していません。NISTの耐量子暗号の標準には当たらず、今すぐの危険はない、としています。Anthropicは12/8に、暗号を破る新しい方法を作る使い方を利用規約で禁じました。"
+  links:
+    - "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    - "https://www.anthropic.com/news/joint-statement-cryptography"
+- date: "2026-12-10"
+  title: "HCSEC-2026-64（HashiCorpのCIへの侵入）"
+  org: "HashiCorp"
+  tags: [security, devtool]
+  summary: "HashiCorpが、自社のCI（ビルドと配布の自動の仕組み）で12/5に不正な動きを見つけました。依存のロックファイルで版を固定する、Terraform Registryから取る、自動の版上げをしばらく止める、の3つを勧めています。12/10 01:13の更新では、HCP Terraformの中にも不正な接続が見つかり、サービスを止めました。"
+  note: "HashiCorpは、署名の鍵が盗まれた証拠はなく、自分で動かす版の製品には影響がないとしています。Aikido Securityは、配布用の鍵とSignoreの認証情報も外へ出たようだと報告していて、言い分が食い違っています。調査中です。"
+  links:
+    - "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844"
+    - "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+- date: "2026-12-09"
+  title: "NemesIIS（CVE-2026-142748）"
+  org: "Microsoft・OpenAI・Searchlight Cyber"
+  tags: [security]
+  summary: "Searchlight CyberのAdam Kuesさんが、OpenAIのCodexとDaybreakを使って.NET Frameworkの大きな穴を見つけました。OpenAIの試験では、Exchangeはログインなしで外から好きなプログラムを動かせました。Microsoftは12/8（米国時間）の累積更新で、.NET Framework 3.5と4.6.2〜4.8.1を直しています。"
+  note: "SharePointは、中身を足したり直したりできるアカウントがあると同じことができました。Microsoftは、影響がExchangeとSharePointの外にも及ぶとしています。"
+  links:
+    - "https://openai.com/index/vulnerability-response-with-ai/"
+    - "https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update"
+- date: "2026-12-08"
+  title: "Hono v5"
+  org: "honojs"
+  tags: [devtool, web]
+  summary: "Web用の小さなフレームワークHonoの大きな版上げです。入れたときの大きさが1.32MBから0.71MBに減り（46%減）、ESMだけ・Node.js 22.12以上になりました。AIエージェントに使わせる前提の「agent-first」をうたい、Hono CLI 1.0とHono用のスキルも出ています。"
+  note: "各実行環境向けのアダプターは @hono/* の別のパッケージに移り、hono/cloudflare-pagesは消えました。書き換えが要る変更があるので、移行の手引きを読んでから上げてください。"
+  links:
+    - "https://github.com/honojs/hono/releases/tag/v5.0.0"
+- date: "2026-12-08"
+  title: "MiniMax Code Technical Report"
+  org: "MiniMax"
+  tags: [agent, eval]
+  summary: "同じM4モデルを8つのコーディングエージェントの外側（ハーネス）に入れ、230の課題を解かせた報告です。上位6つの正解率の差は1.31ポイントだけでしたが、課題1件に使ったトークンは最大2.3倍違いました。MiniMax Codeは57.59%で、Claude Codeの58.18%とほぼ同じなのに、トークンは57.1%少なかったとしています。"
+  note: "数字はすべてMiniMax自身の測定です。MiniMax CodeはMITライセンスで公開されています。"
+  links:
+    - "https://github.com/MiniMax-AI/minimax-code"
+- date: "2026-12-09"
+  title: "Nano Banana 3"
+  org: "Google DeepMind"
+  tags: [model]
+  summary: "画像を作るモデルの新しい版で、絵を層（レイヤー）に分けて出したり、背景を透明にしたりできます。APIの値段は画像1,000枚あたり0.0336ドルです。"
+  links:
+    - "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+- date: "2026-12-09"
+  title: "Muse Ember 1.1"
+  org: "Meta"
+  tags: [model]
+  summary: "Metaの小さく安いモデルの更新です。料金は100万トークンあたり入力0.07ドル・出力0.35ドルで、12/15（米国時間）まで無料です。Metaは、1.0と比べて課題1件あたりの費用が約半分になったとしています。"
+  links:
+    - "https://research.meta.ai/blog/muse-ember-1-1"
+- date: "2026-12-10"
+  title: "Gemini agent / minis in Google Workspace"
+  org: "Google"
+  tags: [service, agent]
+  summary: "Gmail、Docs、Sheetsなどをまたいで、目的を伝えるだけで何段もの作業を進めるGemini agentが、Workspaceのアプリに入り始めました。決まった役目を持つエージェント「minis」の試験提供も始まり、チーム用のminiには専用のメールアドレスとDriveが付きます。"
+  note: "外へのメールは人が承認してから送る作りです。最初はBusiness StandardとBusiness Plusの新しい契約から順に使えます。"
+  links:
+    - "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+- date: "2026-12-10"
+  title: "Explore（ベータ版）"
+  org: "Anthropic"
+  tags: [service]
+  summary: "Claudeで、同僚が社内に共有したアーティファクト（ダッシュボードや計算の道具など）を探せるページです。「Make your own」で自分用の写しを作り、Claudeで作り変えられます。TeamとEnterprise向けのベータ版です。"
+  note: "Teamでは最初から有効、Enterpriseでは管理者が有効にするまで使えません。"
+  links:
+    - "https://claude.com/changelog/explore-is-now-in-beta"
+- date: "2026-12-08"
+  title: "Devin Red Teaming"
+  org: "Cognition"
+  tags: [security, agent]
+  summary: "動いているアプリに、たくさんのエージェントで攻撃をしかけて穴を確かめ、直すPRまで出す機能です。Devin Securityで使えます。"
+  note: "守る側向けに、1億ドル分を超える無料のスキャンを用意したとしています。"
+  links:
+    - "https://devin.ai/blog/red-teaming"
+- date: "2026-12-08"
+  title: "Codex Capture plugin"
+  org: "OpenAI"
+  tags: [agent]
+  summary: "Codexが、アプリの動く様子を録画して編集し、PRに付ける説明の動画を作るプラグインです。"
+  links:
+    - "https://help.openai.com/en/articles/20001731"
+- date: "2026-12-08"
+  title: "gh secure"
+  org: "GitHub Security Lab"
+  tags: [security, devtool]
+  summary: "GitHub CLIの拡張で、リポジトリの5つの守りの設定を一度に入れます。公式は「2分で終わる」としています。"
+  links:
+    - "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/"
+- date: "2026-12-09"
+  title: "Hy3D PolyGen 3.0"
+  org: "Tencent Hunyuan"
+  tags: [model, hardware]
+  summary: "画像や細かい3Dモデルから、面の少ない3Dモデル（ローポリ）を作る道具の新しい版です。面の数は最大6万で、四角形の面のまま出し、部品ごとに自動で分けます。Tencent Hy 3D StudioとAPIで使えます。"
+  links:
+    - "https://x.com/TencentHunyuan/status/2130603359417541069"
+    - "https://cloud.tencent.com/document/product/1823/141535"
+- date: "2026-12-09"
+  title: "AutoSim"
+  org: "Sakana AI"
+  tags: [research]
+  summary: "観測データに合うシミュレーションのプログラムを、コーディングエージェントに書かせて直させる仕組みです。答えは人が読めるソースコードで出ます。20のデータセットで、長い時間の予測ではニューラルネットの方法より誤差が小さかったとしています。"
+  note: "コードは論文と一緒に公開するとしています。"
+  links:
+    - "https://pub.sakana.ai/autosim/"
